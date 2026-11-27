@@ -1,0 +1,27 @@
+#pragma once
+
+#include "OrderedValuePair.h"
+#include "SudokuDefines.h"
+
+#include <vector>
+
+namespace Sudoku
+{
+class CandidatesGrid;
+
+class BivalueFields
+{
+ public:
+   explicit BivalueFields(const CandidatesGrid &);
+   const std::vector<OrderedValuePair> &get() const;
+   const std::vector<Field> &getFieldsContaining(Value) const;
+   std::vector<Field> getFieldsContaining(Value, Value) const;
+
+ private:
+   std::array<std::vector<Field>, NumValue + 1> m_fields;
+   std::vector<OrderedValuePair> m_pairs;
+};
+
+} // namespace Sudoku
+
+// std::ostream &operator<<(std::ostream &, const Sudoku::BivalueFields &);
