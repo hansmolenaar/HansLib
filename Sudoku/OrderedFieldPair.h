@@ -7,6 +7,7 @@ namespace Sudoku
 
 struct OrderedFieldPair
 {
+   // Fields must be visible!
    OrderedFieldPair(Field, Field);
 
    Field fieldMin;

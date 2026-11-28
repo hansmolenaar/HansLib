@@ -1,0 +1,82 @@
+#include <gtest/gtest.h>
+
+#include "BilocationFields.h"
+#include "BivalueFields.h"
+#include "CandidatesGrid.h"
+#include "GridTopology.h"
+#include "Network.h"
+#include "Single.h"
+#include "StrongLinkNetworks.h"
+#include "SudokuDefines.h"
+#include "SudokuUtils.h"
+
+using namespace Sudoku;
+// using namespace SudokuUtils;
+using namespace Utilities;
+
+TEST(StrongLinkNetworksTest, EmptyList)
+{
+   const CandidatesGrid grid;
+   const BilocationFields blf(grid, GridTopology());
+   const BivalueFields bvf(grid);
+   const StrongLinkNetworks networks(grid, blf, bvf, 9);
+   ASSERT_TRUE(networks.get().empty());
+}
+
+TEST(StrongLinkNetworksTest, Single)
+{
+   CandidatesGrid grid;
+   for (Index col = 1; col < 8; ++col)
+   {
+      grid.setCandidates(0, col, {1, 2, 3, 4, 5, 6, 7, 8});
+   }
+   const BilocationFields blf(grid, GridTopology());
+   const BivalueFields bvf(grid);
+
+   StrongLinkNetworks networks(grid, blf, bvf, 1);
+   ASSERT_EQ(networks.get().size(), 0);
+
+   networks = StrongLinkNetworks(grid, blf, bvf, 9);
+   ASSERT_EQ(networks.get().size(), 1);
+   const auto &network = Single(networks.get());
+   const FieldBits fb = network.getFields();
+   ASSERT_EQ(fb.count(), 2);
+   ASSERT_TRUE(fb[0]);
+   ASSERT_TRUE(fb[8]);
+}
+
+TEST(StrongLinkNetworksTest, Mix)
+{
+   CandidatesGrid grid;
+   for (Index col = 1; col < 8; ++col)
+   {
+      grid.setCandidates(0, col, {1, 2, 3, 4, 5, 6, 7, 8});
+   }
+   grid.setCandidates(0, 8, {8, 9});
+   grid.setCandidates(8, 8, {8, 9});
+
+   std::cout << grid;
+   // ASSERT_TRUE(false);
+   const BilocationFields blf(grid, GridTopology());
+   const BivalueFields bvf(grid);
+
+   StrongLinkNetworks networks(grid, blf, bvf, 1);
+   ASSERT_EQ(networks.get().size(), 0);
+
+   networks = StrongLinkNetworks(grid, blf, bvf, 8);
+   ASSERT_EQ(networks.get().size(), 1);
+   auto network = Single(networks.get());
+   FieldBits fb = network.getFields();
+   ASSERT_EQ(fb.count(), 2);
+   ASSERT_TRUE(fb[8]);
+   ASSERT_TRUE(fb[80]);
+
+   networks = StrongLinkNetworks(grid, blf, bvf, 9);
+   ASSERT_EQ(networks.get().size(), 1);
+   network = Single(networks.get());
+   fb = network.getFields();
+   ASSERT_EQ(fb.count(), 3);
+   ASSERT_TRUE(fb[0]);
+   ASSERT_TRUE(fb[8]);
+   ASSERT_TRUE(fb[80]);
+}

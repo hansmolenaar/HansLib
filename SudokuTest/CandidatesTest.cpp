@@ -153,3 +153,21 @@ TEST(CandidatesTest, GetValues)
    ValueBits values = candidates.getValues();
    ASSERT_EQ(values.count(), NumValue);
 }
+
+TEST(CandidatesTest, IsPair)
+{
+   Candidates candidates;
+   candidates.setOnly({1, 9, 2});
+   auto ovp = candidates.isOrderedValuePair();
+   ASSERT_FALSE(ovp.has_value());
+
+   candidates.removeCandidate(1);
+   ovp = candidates.isOrderedValuePair();
+   ASSERT_TRUE(ovp.has_value());
+   ASSERT_EQ(ovp.value().valueMin, 2);
+   ASSERT_EQ(ovp.value().valueMax, 9);
+
+   candidates.removeCandidate(2);
+   ovp = candidates.isOrderedValuePair();
+   ASSERT_FALSE(ovp.has_value());
+}

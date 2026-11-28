@@ -6,11 +6,13 @@
 namespace Sudoku
 {
 class BilocationFields;
+class BivalueFields;
+class CandidatesGrid;
 
 class StrongLinkNetworks
 {
  public:
-   StrongLinkNetworks(const BilocationFields &, Value);
+   StrongLinkNetworks(const CandidatesGrid &grid, const BilocationFields &, const BivalueFields &, Value);
    const std::vector<Network> &get() const;
 
  private:

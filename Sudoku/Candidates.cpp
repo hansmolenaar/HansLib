@@ -150,3 +150,12 @@ std::ostream &operator<<(std::ostream &os, const Sudoku::Candidates &candidates)
    os << ")";
    return os;
 }
+
+std::optional<OrderedValuePair> Candidates::isOrderedValuePair() const
+{
+   if (m_candidates.size() == 2)
+   {
+      return OrderedValuePair{m_candidates[0], m_candidates[1]};
+   }
+   return {};
+}

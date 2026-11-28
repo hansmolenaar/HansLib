@@ -4,6 +4,7 @@
 #include "SudokuDefines.h"
 #include "SudokuUtils.h"
 #include "UniqueSorted.h"
+#include "Visibility.h"
 
 #include <algorithm>
 #include <iterator>
@@ -54,5 +55,30 @@ std::vector<Field> BivalueFields::getFieldsContaining(Value value1, Value value2
 {
    std::vector<Field> result;
    str::set_intersection(m_fields.at(value1), m_fields.at(value2), std::back_inserter(result));
+   return result;
+}
+
+std::vector<Field> BivalueFields::getFieldsContaining(const OrderedValuePair &ovp) const
+{
+   return getFieldsContaining(ovp.valueMin, ovp.valueMax);
+}
+
+std::vector<OrderedFieldPair> BivalueFields::getFieldPairsContaining(const OrderedValuePair &ovp) const
+{
+   const auto &fields = getFieldsContaining(ovp);
+   const size_t nFields = fields.size();
+   std::vector<OrderedFieldPair> result;
+   for (size_t n0 = 0; n0 < nFields; ++n0)
+   {
+      const Field f0 = fields[n0];
+      for (size_t n1 = n0 + 1; n1 < nFields; ++n1)
+      {
+         const Field f1 = fields[n1];
+         if (Visibility::areVisible(f0, f1))
+         {
+            result.emplace_back(f0, f1);
+         }
+      }
+   }
    return result;
 }

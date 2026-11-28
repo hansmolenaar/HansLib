@@ -1,5 +1,6 @@
 #include "StrategySimpleColoring.h"
 #include "BilocationFields.h"
+#include "BivalueFields.h"
 #include "CandidatesGrid.h"
 #include "ColorField.h"
 #include "FieldsInfo.h"
@@ -154,10 +155,11 @@ std::string StrategySimpleColoring::getName() const
 void StrategySimpleColoring::collect(const FieldsInfo &finfo, FieldValues &result)
 {
    const CandidatesGrid &grid = finfo.getGrid();
+   const BivalueFields bivalueFields(grid);
    const BilocationFields bilocationFields(grid, finfo.getTopology());
    for (Value value : ValueAll)
    {
-      const StrongLinkNetworks networks(bilocationFields, value);
+      const StrongLinkNetworks networks(grid, bilocationFields, bivalueFields, value);
       for (const auto &network : networks.get())
       {
          const auto coloring = Network::setColors(network);

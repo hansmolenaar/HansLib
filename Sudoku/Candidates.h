@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GridChange.h"
+#include "OrderedValuePair.h"
 #include "SudokuDefines.h"
 
 #include <boost/container/static_vector.hpp>
@@ -79,6 +80,7 @@ class Candidates
    ValueBits getValues() const;
    bool contains(Value) const;
    bool contains(std::span<const Value>) const;
+   std::optional<OrderedValuePair> isOrderedValuePair() const;
 
    auto operator<=>(const Sudoku::Candidates &) const = default;
 

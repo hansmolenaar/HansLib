@@ -1,5 +1,6 @@
 #pragma once
 
+#include "OrderedFieldPair.h"
 #include "OrderedValuePair.h"
 #include "SudokuDefines.h"
 
@@ -16,6 +17,8 @@ class BivalueFields
    const std::vector<OrderedValuePair> &get() const;
    const std::vector<Field> &getFieldsContaining(Value) const;
    std::vector<Field> getFieldsContaining(Value, Value) const;
+   std::vector<Field> getFieldsContaining(const OrderedValuePair &) const;
+   std::vector<OrderedFieldPair> getFieldPairsContaining(const OrderedValuePair &) const;
 
  private:
    std::array<std::vector<Field>, NumValue + 1> m_fields;
