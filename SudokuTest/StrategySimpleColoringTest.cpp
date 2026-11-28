@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include "BilocationFields.h"
 #include "CandidatesGrid.h"
 #include "FieldValue.h"
 #include "FieldsInfo.h"
@@ -7,6 +8,7 @@
 #include "Network.h"
 #include "Single.h"
 #include "StrategySimpleColoring.h"
+#include "StrongLinkNetworks.h"
 #include "SudokuDefines.h"
 #include "SudokuUtils.h"
 #include "Sweep.h"
@@ -46,10 +48,9 @@ TEST(StrategySimpleColoringTest, BasicExample)
    const Value value = 1;
    CandidatesGrid grid = getSimpleExample();
    FieldsInfo finfo(grid);
-   const auto links = StrategySimpleColoring::getBilocationLinks(grid, finfo, value);
-
-   ASSERT_EQ(links.size(), 4);
-   const auto networks = Network::create(links);
+   const BilocationFields blf(grid, finfo.getTopology());
+   const StrongLinkNetworks strongLinks(blf, value);
+   const auto networks = strongLinks.get();
    const auto network = Single(networks);
    const auto coloring = Network::setColors(network);
    ASSERT_FALSE(coloring.empty());
@@ -94,9 +95,9 @@ TEST(StrategySimpleColoringTest, TwiceInAUnit)
    sweep.iterate(grid, finfo);
 
    const Value value = 4; // 6
-   const auto links = StrategySimpleColoring::getBilocationLinks(grid, finfo, value);
-
-   const auto networks = Network::create(links);
+   const BilocationFields blf(grid, finfo.getTopology());
+   const StrongLinkNetworks strongLinks(blf, value);
+   const auto networks = strongLinks.get();
    FieldValues fieldValues;
    for (const auto &network : networks)
    {
@@ -163,9 +164,10 @@ TEST(StrategySimpleColoringTest, SingleColorEmptiesHouseExample1)
    ASSERT_EQ(grid.getNumCandidates(), expect);
 
    const Value value = 6;
-   const auto links = StrategySimpleColoring::getBilocationLinks(grid, finfo, value);
+   const BilocationFields blf(grid, finfo.getTopology());
+   const StrongLinkNetworks strongLinks(blf, value);
+   const auto networks = strongLinks.get();
 
-   const auto networks = Network::create(links);
    ASSERT_EQ(networks.size(), 4);
    FieldValues fieldValues;
    for (const auto &network : networks)
@@ -259,9 +261,9 @@ TEST(StrategySimpleColoringTest, SingleColorEmptiesHouseExample2)
    Field expect = 137;
    ASSERT_EQ(grid.getNumCandidates(), expect);
    const Value value = 2;
-   const auto links = StrategySimpleColoring::getBilocationLinks(grid, finfo, value);
-
-   const auto networks = Network::create(links);
+   const BilocationFields blf(grid, finfo.getTopology());
+   const StrongLinkNetworks strongLinks(blf, value);
+   const auto networks = strongLinks.get();
    ASSERT_EQ(networks.size(), 1);
    const auto &network = networks.front();
    const auto coloring = Network::setColors(network);

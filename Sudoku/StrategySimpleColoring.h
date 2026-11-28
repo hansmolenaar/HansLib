@@ -19,7 +19,6 @@ class StrategySimpleColoring : public IStrategy
    void collect(const FieldsInfo &, FieldValues &) override;
    std::string getName() const override;
 
-   static std::vector<Link> getBilocationLinks(const CandidatesGrid &, FieldsInfo, Value);
    static void collectSees2ColorsCandidates(const FieldsInfo &, Value, const Network &, const ColorField &,
                                             const FieldBits &, FieldValues &);
    static void collectTwiceInAUnit(const FieldsInfo &, Value, const Network &, const ColorField &, FieldValues &);

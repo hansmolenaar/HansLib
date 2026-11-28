@@ -6,16 +6,15 @@
 #include "House.h"
 #include "Logging.h"
 #include "Network.h"
+#include "StrongLinkNetworks.h"
 #include "SudokuDefines.h"
 #include "SudokuUtils.h"
-#include "UniqueSorted.h"
 #include "Visibility.h"
 
 #include <algorithm>
 
 using namespace Sudoku;
 using namespace Utilities;
-namespace str = std::ranges;
 
 namespace
 {
@@ -24,26 +23,6 @@ std::string GetName()
    return "Simple coloring";
 }
 } // namespace
-
-std::vector<Link> StrategySimpleColoring::getBilocationLinks(const CandidatesGrid &grid, FieldsInfo finfo, Value value)
-{
-   std::vector<Link> result;
-   for (const House &house : House::getAllHouses())
-   {
-      const auto houseBits = finfo.getHouseFields(house);
-      const auto fieldBits = houseBits & finfo.getActiveFieldsWithValue(value);
-
-      if (fieldBits.count() == 2)
-      {
-         std::array<Field, 2> fieldPair;
-         FieldsInfo::BitsToFields(fieldBits, fieldPair.begin());
-         result.emplace_back(Cell::get(fieldPair[0]), Cell::get(fieldPair[1]), LinkType::Strong);
-      }
-   }
-
-   UniqueSorted(result);
-   return result;
-}
 
 void StrategySimpleColoring::collectSees2ColorsCandidates(const FieldsInfo &finfo, Value value, const Network &network,
                                                           const ColorField &colors, const FieldBits &cellsToIgnore,
@@ -178,18 +157,8 @@ void StrategySimpleColoring::collect(const FieldsInfo &finfo, FieldValues &resul
    const BilocationFields bilocationFields(grid, finfo.getTopology());
    for (Value value : ValueAll)
    {
-      const auto fields = bilocationFields.get(value);
-
-      if (fields.empty())
-      {
-         continue;
-      }
-
-      std::vector<Link> links(fields.size());
-      str::transform(fields, links.begin(), [](const auto &blf) { return Link{blf, LinkType::Strong}; });
-
-      const auto networks = Network::create(links);
-      for (const auto &network : networks)
+      const StrongLinkNetworks networks(bilocationFields, value);
+      for (const auto &network : networks.get())
       {
          const auto coloring = Network::setColors(network);
          const auto cellsInCurrectNetwork = network.getFields();

@@ -7,10 +7,13 @@
 #include "SudokuUtils.h"
 #include "UniqueSorted.h"
 
+#include <algorithm>
 #include <array>
 
 using namespace Sudoku;
 using namespace Utilities;
+
+namespace str = std::ranges;
 
 BilocationFields::BilocationFields(const CandidatesGrid &grid, const GridTopology &topology)
 {
@@ -57,4 +60,11 @@ BilocationFields::BilocationFields(const CandidatesGrid &grid, const GridTopolog
 const std::vector<OrderedFieldPair> &BilocationFields::get(Value value) const
 {
    return m_fields.at(value);
+}
+
+std::vector<Link> BilocationFields::getLinks(Value value) const
+{
+   std::vector<Link> links(m_fields.at(value).size());
+   str::transform(m_fields.at(value), links.begin(), [](const auto &blf) { return Link{blf, LinkType::Strong}; });
+   return links;
 }
