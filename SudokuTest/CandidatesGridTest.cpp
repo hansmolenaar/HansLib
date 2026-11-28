@@ -194,6 +194,7 @@ TEST(CandidatesGridTest, Hard)
    std::vector<CandidatesGrid> grids = TestModels::getHardPuzzles();
    ASSERT_EQ(grids.size(), 1278);
    int numSolved = 0;
+   size_t totalNumberCandidates = 0;
    for (auto &grid : grids)
    {
       FieldsInfo finfo(grid);
@@ -203,8 +204,14 @@ TEST(CandidatesGridTest, Hard)
       {
          numSolved += 1;
       }
+      else
+      {
+         totalNumberCandidates += grid.getNumCandidates();
+         // std::cout << grid << "\n";
+      }
    }
    ASSERT_EQ(numSolved, 824);
+   ASSERT_EQ(totalNumberCandidates, 60175);
 }
 
 TEST(CandidatesGridTest, Invalid)
