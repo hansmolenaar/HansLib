@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CandidatesGrid.h"
+#include "GridTopology.h"
 #include "SudokuDefines.h"
 #include "SudokuUtils.h"
 
@@ -15,6 +16,7 @@ class FieldsInfo
    explicit FieldsInfo(const CandidatesGrid &grid);
    void update();
    const CandidatesGrid &getGrid() const;
+   const GridTopology &getTopology() const;
    FieldBits getHouseFields(const House &) const;
 
    FieldBits getFieldsWithValue(Value) const;
@@ -28,9 +30,9 @@ class FieldsInfo
 
  private:
    // Immutable
+   GridTopology m_topology;
+
    const CandidatesGrid *m_grid;
-   std::array<FieldBits, NumHouse> m_fieldsInHouse;
-   std::array<FieldBits, NumField> m_visible;
 
    // Mutable
    std::array<FieldBits, NumValue + 1> m_activeFieldswithValue;

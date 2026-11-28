@@ -1,0 +1,62 @@
+#include "GridTopology.h"
+#include "BitsetUtils.h"
+#include "Cell.h"
+#include "House.h"
+
+using namespace Sudoku;
+using namespace Utilities;
+
+namespace
+{
+Field getFlatHouseId(HouseType houseType, Index index)
+{
+   const int flatType = static_cast<int>(houseType);
+   const auto pos = flatType * NumIndex + index;
+   return pos;
+}
+
+} // namespace
+
+GridTopology::GridTopology()
+{
+   // Fields in House
+   for (Field field : FieldAll)
+   {
+      const Cell cell = Cell::get(field);
+      m_fieldsInHouse[getFlatHouseId(HouseType::Row, cell.row)].set(field);
+      m_fieldsInHouse[getFlatHouseId(HouseType::Col, cell.col)].set(field);
+      m_fieldsInHouse[getFlatHouseId(HouseType::Box, cell.box)].set(field);
+   }
+
+   // Visibility
+   for (Field field : FieldAll)
+   {
+      const Cell cell = Cell::get(field);
+      m_visible[field] |= getHouseFields(House{HouseType::Row, cell.row});
+      m_visible[field] |= getHouseFields(House{HouseType::Col, cell.col});
+      m_visible[field] |= getHouseFields(House{HouseType::Box, cell.box});
+      // By convention
+      m_visible[field].reset(field);
+   }
+}
+
+FieldBits GridTopology::getVisibleFields(Field field) const
+{
+   return m_visible.at(field);
+}
+
+FieldBits GridTopology::getAllVisibleFields(const FieldBits &fieldBits) const
+{
+   FieldBits result;
+   for (Field field : FieldAll | std::views::filter(Bitset{fieldBits}))
+   {
+      result |= getVisibleFields(field);
+   }
+   return result;
+}
+
+FieldBits GridTopology::getHouseFields(const House &house) const
+{
+   const auto pos = getFlatHouseId(house.houseType, house.houseIndex);
+   return m_fieldsInHouse.at(pos);
+}

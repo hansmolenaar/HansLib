@@ -1,4 +1,5 @@
 #include "StrategySimpleColoring.h"
+#include "BilocationFields.h"
 #include "CandidatesGrid.h"
 #include "ColorField.h"
 #include "FieldsInfo.h"
@@ -14,6 +15,7 @@
 
 using namespace Sudoku;
 using namespace Utilities;
+namespace str = std::ranges;
 
 namespace
 {
@@ -173,14 +175,19 @@ std::string StrategySimpleColoring::getName() const
 void StrategySimpleColoring::collect(const FieldsInfo &finfo, FieldValues &result)
 {
    const CandidatesGrid &grid = finfo.getGrid();
+   const BilocationFields bilocationFields(grid, finfo.getTopology());
    for (Value value : ValueAll)
    {
-      const auto links = getBilocationLinks(grid, finfo, value);
+      const auto fields = bilocationFields.get(value);
 
-      if (links.empty())
+      if (fields.empty())
       {
          continue;
       }
+
+      std::vector<Link> links(fields.size());
+      str::transform(fields, links.begin(), [](const auto &blf) { return Link{blf, LinkType::Strong}; });
+
       const auto networks = Network::create(links);
       for (const auto &network : networks)
       {

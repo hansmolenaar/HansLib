@@ -9,37 +9,10 @@ using namespace Utilities;
 
 namespace
 {
-Field getFlatHouseId(HouseType houseType, Index index)
-{
-   const int flatType = static_cast<int>(houseType);
-   const auto pos = flatType * NumIndex + index;
-   return pos;
-}
-
 } // namespace
 
 FieldsInfo::FieldsInfo(const CandidatesGrid &grid) : m_grid(&grid)
 {
-   // Fields in House
-   for (Field field : FieldAll)
-   {
-      const Cell cell = Cell::get(field);
-      m_fieldsInHouse[getFlatHouseId(HouseType::Row, cell.row)].set(field);
-      m_fieldsInHouse[getFlatHouseId(HouseType::Col, cell.col)].set(field);
-      m_fieldsInHouse[getFlatHouseId(HouseType::Box, cell.box)].set(field);
-   }
-
-   // Visibility
-   for (Field field : FieldAll)
-   {
-      const Cell cell = Cell::get(field);
-      m_visible[field] |= getHouseFields({HouseType::Row, cell.row});
-      m_visible[field] |= getHouseFields({HouseType::Col, cell.col});
-      m_visible[field] |= getHouseFields({HouseType::Box, cell.box});
-      // By convention
-      m_visible[field].reset(field);
-   }
-
    update();
 }
 
@@ -80,23 +53,17 @@ void FieldsInfo::update()
 
 FieldBits FieldsInfo::getVisibleFields(Field field) const
 {
-   return m_visible.at(field);
+   return m_topology.getVisibleFields(field);
 }
 
 FieldBits FieldsInfo::getAllVisibleFields(const FieldBits &fieldBits) const
 {
-   FieldBits result;
-   for (Field field : FieldAll | std::views::filter(Bitset{fieldBits}))
-   {
-      result |= getVisibleFields(field);
-   }
-   return result;
+   return m_topology.getAllVisibleFields(fieldBits);
 }
 
 FieldBits FieldsInfo::getHouseFields(const House &house) const
 {
-   const auto pos = getFlatHouseId(house.houseType, house.houseIndex);
-   return m_fieldsInHouse.at(pos);
+   return m_topology.getHouseFields(house);
 }
 
 FieldBits FieldsInfo::getActiveFieldsWithValue(Value value) const
@@ -122,4 +89,9 @@ FieldBits FieldsInfo::getFieldsWithValue(Value value) const
 const CandidatesGrid &FieldsInfo::getGrid() const
 {
    return *m_grid;
+}
+
+const GridTopology &FieldsInfo::getTopology() const
+{
+   return m_topology;
 }

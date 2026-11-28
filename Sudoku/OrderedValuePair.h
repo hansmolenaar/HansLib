@@ -7,11 +7,10 @@ namespace Sudoku
 
 struct OrderedValuePair
 {
-   OrderedValuePair() = default;
    OrderedValuePair(Value, Value);
 
-   Value valueMin = ValueUndefined;
-   Value valueMax = ValueUndefined;
+   Value valueMin;
+   Value valueMax;
 
    auto operator<=>(const OrderedValuePair &) const = default;
 };
