@@ -45,6 +45,26 @@ TEST(StrongLinkNetworksTest, Single)
    ASSERT_TRUE(fb[8]);
 }
 
+TEST(StrongLinkNetworksTest, Double)
+{
+   CandidatesGrid grid;
+   for (Index col = 1; col < 8; ++col)
+   {
+      grid.setCandidates(0, col, {2, 3, 4, 5, 6, 7, 8});
+   }
+   grid.setCandidates(0, 0, {1, 9});
+   grid.setCandidates(0, 8, {1, 9});
+   // std::cout << grid;
+   const BilocationFields blf(grid, GridTopology());
+   const BivalueFields bvf(grid);
+
+   StrongLinkNetworks networks(grid, blf, bvf, 1);
+   ASSERT_EQ(networks.get().size(), 1);
+
+   networks = StrongLinkNetworks(grid, blf, bvf, 9);
+   ASSERT_EQ(networks.get().size(), 1);
+}
+
 TEST(StrongLinkNetworksTest, Mix)
 {
    CandidatesGrid grid;
@@ -91,12 +111,13 @@ TEST(StrongLinkNetworksTest, Mix2)
    grid.setCandidates(2, 2, {8, 9});
    grid.setCandidates(8, 2, {8, 9});
    grid.setCandidates(2, 6, {8, 9});
-   std::cout << grid;
+   grid.setCandidates(6, 0, {8, 9});
+   // std::cout << grid;
 
    const BilocationFields blf(grid, GridTopology());
    const BivalueFields bvf(grid);
 
    StrongLinkNetworks networks(grid, blf, bvf, 9);
    ASSERT_EQ(networks.get().size(), 1);
-   ASSERT_EQ(networks.get().at(0).getFields().count(), 6);
+   ASSERT_EQ(networks.get().at(0).getFields().count(), 7);
 }
