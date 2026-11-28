@@ -65,6 +65,27 @@ TEST(StrongLinkNetworksTest, Double)
    ASSERT_EQ(networks.get().size(), 1);
 }
 
+TEST(StrongLinkNetworksTest, NetworkPair)
+{
+   CandidatesGrid grid;
+   grid.setCandidates(0, 0, {1, 2});
+   grid.setCandidates(0, 8, {1, 2});
+   grid.setCandidates(8, 0, {1, 3});
+   grid.setCandidates(8, 8, {1, 3});
+   // std::cout << grid;
+   const BilocationFields blf(grid, GridTopology());
+   const BivalueFields bvf(grid);
+
+   StrongLinkNetworks networks(grid, blf, bvf, 1);
+   ASSERT_EQ(networks.get().size(), 2);
+
+   networks = StrongLinkNetworks(grid, blf, bvf, 2);
+   ASSERT_EQ(networks.get().size(), 1);
+
+   networks = StrongLinkNetworks(grid, blf, bvf, 3);
+   ASSERT_EQ(networks.get().size(), 1);
+}
+
 TEST(StrongLinkNetworksTest, Mix)
 {
    CandidatesGrid grid;
