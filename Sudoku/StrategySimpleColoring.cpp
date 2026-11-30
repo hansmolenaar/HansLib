@@ -1,6 +1,4 @@
 #include "StrategySimpleColoring.h"
-#include "BilocationFields.h"
-#include "BivalueFields.h"
 #include "CandidatesGrid.h"
 #include "ColorField.h"
 #include "FieldsInfo.h"
@@ -155,7 +153,7 @@ std::string StrategySimpleColoring::getName() const
 void StrategySimpleColoring::collect(const FieldsInfo &finfo, FieldValues &result)
 {
    const CandidatesGrid &grid = finfo.getGrid();
-   const BivalueFields bivalueFields(grid);
+   const BivalueFields &bivalueFields = finfo.getBivalueFields();
    const BilocationFields &bilocationFields = finfo.getBilocationFields();
    for (Value value : ValueAll)
    {

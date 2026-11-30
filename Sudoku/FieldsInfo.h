@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BilocationFields.h"
+#include "BivalueFields.h"
 #include "CandidatesGrid.h"
 #include "GridTopology.h"
 #include "SudokuDefines.h"
@@ -28,6 +29,7 @@ class FieldsInfo
    FieldBits getAllVisibleFields(const FieldBits &) const;
 
    const BilocationFields &getBilocationFields() const;
+   const BivalueFields &getBivalueFields() const;
 
    template <class OutputIt> static void BitsToFields(const FieldBits &fb, OutputIt itr);
 
@@ -43,6 +45,7 @@ class FieldsInfo
    FieldBits m_activeFields;
    FieldBits m_solvedFields;
    BilocationFields m_bilocationFields;
+   BivalueFields m_bivalueFields;
 };
 
 template <class OutputIt> void FieldsInfo::BitsToFields(const FieldBits &fb, OutputIt itr)

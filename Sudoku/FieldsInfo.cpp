@@ -1,6 +1,5 @@
 
 #include "FieldsInfo.h"
-#include "BitsetUtils.h"
 #include "House.h"
 #include "SudokuDefines.h"
 
@@ -11,7 +10,8 @@ namespace
 {
 } // namespace
 
-FieldsInfo::FieldsInfo(const CandidatesGrid &grid) : m_grid(&grid), m_bilocationFields(grid, m_topology)
+FieldsInfo::FieldsInfo(const CandidatesGrid &grid)
+    : m_grid(&grid), m_bilocationFields(grid, m_topology), m_bivalueFields(grid)
 {
    update();
 }
@@ -51,6 +51,7 @@ void FieldsInfo::update()
    }
 
    m_bilocationFields = BilocationFields(*m_grid, m_topology);
+   m_bivalueFields = BivalueFields(*m_grid);
 }
 
 FieldBits FieldsInfo::getVisibleFields(Field field) const
@@ -101,4 +102,9 @@ const GridTopology &FieldsInfo::getTopology() const
 const BilocationFields &FieldsInfo::getBilocationFields() const
 {
    return m_bilocationFields;
+}
+
+const BivalueFields &FieldsInfo::getBivalueFields() const
+{
+   return m_bivalueFields;
 }
