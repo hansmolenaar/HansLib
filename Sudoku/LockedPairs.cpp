@@ -1,4 +1,5 @@
 #include "LockedPairs.h"
+#include "BilocationFields.h"
 #include "House.h"
 #include "SudokuUtils.h"
 #include "UniqueSorted.h"
@@ -44,18 +45,13 @@ std::ostream &operator<<(std::ostream &os, const Sudoku::LockedPair &lp)
 
 LockedPairs::LockedPairs(const FieldsInfo &finfo)
 {
-   for (const auto &house : House::getAllHouses())
+   const BilocationFields blf(finfo.getGrid(), finfo.getTopology());
+   for (Value value : ValueAll)
    {
-      const FieldBits houseFields = finfo.getHouseFields(house);
-      for (Value value : ValueAll)
+      const auto links = blf.getLinks(value);
+      for (const auto link : links)
       {
-         const auto &houseFieldsWithValue = houseFields & finfo.getActiveFieldsWithValue(value);
-         if (houseFieldsWithValue.count() == 2)
-         {
-            std::array<Field, 2> fieldPair;
-            FieldsInfo::BitsToFields(houseFieldsWithValue, fieldPair.begin());
-            m_lockedPairs[value].emplace_back(value, Cell::get(fieldPair[0]), Cell::get(fieldPair[1]));
-         }
+         m_lockedPairs[value].emplace_back(value, link.cellMin, link.cellMax);
       }
    }
 
