@@ -1,7 +1,8 @@
 #include "StrategyXWing.h"
+#include "BilocationFields.h"
 #include "CandidatesGrid.h"
 #include "Combinations.h"
-#include "LockedPairs.h"
+#include "FieldsInfo.h"
 #include "Logging.h"
 #include "MyAssert.h"
 #include "SudokuDefines.h"
@@ -21,10 +22,10 @@ std::string GetName()
 void collectCandidates(const FieldsInfo &finfo, Value value, const XWing &xWing, FieldValues &fieldValues)
 {
    FieldBits fixedFields;
-   fixedFields.set(xWing.lockedPair0[0]);
-   fixedFields.set(xWing.lockedPair0[1]);
-   fixedFields.set(xWing.lockedPair1[0]);
-   fixedFields.set(xWing.lockedPair1[1]);
+   fixedFields.set(xWing.lockedPair0.fieldMin);
+   fixedFields.set(xWing.lockedPair0.fieldMax);
+   fixedFields.set(xWing.lockedPair1.fieldMin);
+   fixedFields.set(xWing.lockedPair1.fieldMax);
    const auto activeFields = finfo.getHouseFields(xWing.house0) & ~fixedFields & finfo.getActiveFieldsWithValue(value);
    const auto prvSize = fieldValues.size();
    fieldValues.add(activeFields, value);
@@ -34,15 +35,16 @@ void collectCandidates(const FieldsInfo &finfo, Value value, const XWing &xWing,
       Logging logMessage;
       logMessage.strategyName = GetName();
       logMessage.numChanges = change;
-      logMessage.info << "LockedPair " << xWing.lockedPair0 << " in " << xWing.house0;
+      logMessage.info << "LockedPair with value " << value;
+      logMessage.info << " between " << xWing.lockedPair0 << " in " << xWing.house0;
       logMessage.info << " and " << xWing.lockedPair1 << " in " << xWing.house1;
       std::cout << logMessage;
    }
 }
 
-bool IsSimpleLineLockedPair(const LockedPair &lp)
+bool IsSimpleLineLockedPair(const OrderedFieldPair &lp)
 {
-   const auto visibility = Visibility::areVisibleVia(Cell::get(lp[0]), Cell::get(lp[1]));
+   const auto visibility = Visibility::areVisibleVia(Cell::get(lp.fieldMin), Cell::get(lp.fieldMax));
    if (visibility.size() != 1)
    {
       return false;
@@ -70,7 +72,7 @@ std::optional<House> getWeakConnectionVisibility(Field cell0, Field cell1)
 
 }; // namespace
 
-std::optional<XWing> StrategyXWing::isXWing(std::span<const LockedPair> candidatePair)
+std::optional<XWing> StrategyXWing::isXWing(Value value, std::span<const OrderedFieldPair> candidatePair)
 {
    MyAssert(candidatePair.size() == 2);
    const auto &lp0 = candidatePair[0];
@@ -80,36 +82,36 @@ std::optional<XWing> StrategyXWing::isXWing(std::span<const LockedPair> candidat
       return {};
    };
 
-   auto weakConn0 = getWeakConnectionVisibility(lp0[0], lp1[0]);
-   auto weakConn1 = getWeakConnectionVisibility(lp0[1], lp1[1]);
+   auto weakConn0 = getWeakConnectionVisibility(lp0.fieldMin, lp1.fieldMin);
+   auto weakConn1 = getWeakConnectionVisibility(lp0.fieldMax, lp1.fieldMax);
    if (weakConn0.has_value() && weakConn1.has_value())
    {
-      return XWing{lp0, *weakConn0, lp1, *weakConn1};
+      return XWing{value, lp0, *weakConn0, lp1, *weakConn1};
    }
 
-   weakConn0 = getWeakConnectionVisibility(lp0[0], lp1[1]);
-   weakConn1 = getWeakConnectionVisibility(lp0[1], lp1[0]);
+   weakConn0 = getWeakConnectionVisibility(lp0.fieldMin, lp1.fieldMax);
+   weakConn1 = getWeakConnectionVisibility(lp0.fieldMax, lp1.fieldMin);
    if (weakConn0.has_value() && weakConn1.has_value())
    {
-      return XWing{lp0, *weakConn0, lp1, *weakConn1};
+      return XWing{value, lp0, *weakConn0, lp1, *weakConn1};
    }
    return {};
 }
 
 void StrategyXWing::collect(const FieldsInfo &finfo, FieldValues &result)
 {
-   const LockedPairs lps(finfo);
+   const BilocationFields blf(finfo.getGrid(), finfo.getTopology());
    for (Value value : ValueAll)
    {
-      const auto lockedPairs = lps.getPairs(value);
+      const std::vector<OrderedFieldPair> lockedPairs = blf.get(value);
       if (lockedPairs.size() < 2)
       {
          continue;
       }
-      Combinations<LockedPair> combinations(lockedPairs, 2);
+      Combinations<OrderedFieldPair> combinations(lockedPairs, 2);
       do
       {
-         const auto xWing = isXWing(combinations());
+         const auto xWing = isXWing(value, combinations());
          if (xWing.has_value())
          {
             collectCandidates(finfo, value, xWing.value(), result);

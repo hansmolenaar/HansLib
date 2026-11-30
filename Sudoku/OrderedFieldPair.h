@@ -17,3 +17,5 @@ struct OrderedFieldPair
 };
 
 } // namespace Sudoku
+
+std::ostream &operator<<(std::ostream &, const Sudoku::OrderedFieldPair &);

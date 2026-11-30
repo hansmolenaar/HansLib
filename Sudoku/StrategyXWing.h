@@ -2,7 +2,7 @@
 
 #include "House.h"
 #include "IStrategy.h"
-#include "LockedPairs.h"
+#include "OrderedFieldPair.h"
 #include <optional>
 #include <span>
 
@@ -12,9 +12,10 @@ class LockedPair;
 
 struct XWing
 {
-   LockedPair lockedPair0;
+   Value value;
+   OrderedFieldPair lockedPair0;
    House house0;
-   LockedPair lockedPair1;
+   OrderedFieldPair lockedPair1;
    House house1;
 };
 
@@ -24,7 +25,7 @@ class StrategyXWing : public IStrategy
    void collect(const FieldsInfo &, FieldValues &) override;
    std::string getName() const override;
 
-   static std::optional<XWing> isXWing(std::span<const LockedPair>);
+   static std::optional<XWing> isXWing(Value value, std::span<const OrderedFieldPair>);
 };
 
 } // namespace Sudoku
