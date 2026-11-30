@@ -100,7 +100,7 @@ std::optional<XWing> StrategyXWing::isXWing(Value value, std::span<const Ordered
 
 void StrategyXWing::collect(const FieldsInfo &finfo, FieldValues &result)
 {
-   const BilocationFields blf(finfo.getGrid(), finfo.getTopology());
+   const BilocationFields &blf = finfo.getBilocationFields();
    for (Value value : ValueAll)
    {
       const std::vector<OrderedFieldPair> lockedPairs = blf.get(value);

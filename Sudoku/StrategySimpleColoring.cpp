@@ -156,7 +156,7 @@ void StrategySimpleColoring::collect(const FieldsInfo &finfo, FieldValues &resul
 {
    const CandidatesGrid &grid = finfo.getGrid();
    const BivalueFields bivalueFields(grid);
-   const BilocationFields bilocationFields(grid, finfo.getTopology());
+   const BilocationFields &bilocationFields = finfo.getBilocationFields();
    for (Value value : ValueAll)
    {
       const StrongLinkNetworks networks(grid, bilocationFields, bivalueFields, value);

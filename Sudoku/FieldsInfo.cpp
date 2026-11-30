@@ -11,7 +11,7 @@ namespace
 {
 } // namespace
 
-FieldsInfo::FieldsInfo(const CandidatesGrid &grid) : m_grid(&grid)
+FieldsInfo::FieldsInfo(const CandidatesGrid &grid) : m_grid(&grid), m_bilocationFields(grid, m_topology)
 {
    update();
 }
@@ -49,6 +49,8 @@ void FieldsInfo::update()
          m_fieldswithValue[value].set(field);
       }
    }
+
+   m_bilocationFields = BilocationFields(*m_grid, m_topology);
 }
 
 FieldBits FieldsInfo::getVisibleFields(Field field) const
@@ -94,4 +96,9 @@ const CandidatesGrid &FieldsInfo::getGrid() const
 const GridTopology &FieldsInfo::getTopology() const
 {
    return m_topology;
+}
+
+const BilocationFields &FieldsInfo::getBilocationFields() const
+{
+   return m_bilocationFields;
 }
