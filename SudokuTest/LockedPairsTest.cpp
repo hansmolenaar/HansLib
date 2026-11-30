@@ -8,13 +8,13 @@ using namespace Sudoku;
 
 TEST(LockedPairTest, Basics)
 {
-   const LockedPair lp(3, Cell::get(2), Cell::get(1));
+   const LockedPair lp(3, 2, 1);
    ASSERT_EQ(lp.getValue(), 3);
-   ASSERT_EQ(lp.getCells()[0].field, 1);
-   ASSERT_EQ(lp.getCells()[1].field, 2);
+   ASSERT_EQ(lp.getCells().fieldMin, 1);
+   ASSERT_EQ(lp.getCells().fieldMax, 2);
    ASSERT_EQ(lp, lp);
 
-   const LockedPair other(3, Cell::get(1), Cell::get(3));
+   const LockedPair other(3, 1, 3);
    ASSERT_LT(lp, other);
    ASSERT_GT(other, lp);
 }
@@ -49,15 +49,15 @@ TEST(LockedPairsTest, Basics)
    ASSERT_EQ(lps.getPairs(1).size(), 2);
    ASSERT_EQ(lps.getPairs(9).size(), 2);
 
-   ASSERT_EQ(lps.getPairs(1).front()[0], (Cell::get(0)));
-   ASSERT_EQ(lps.getPairs(1).front()[1], (Cell::get(8)));
-   ASSERT_EQ(lps.getPairs(1).back()[0], (Cell::get(72)));
-   ASSERT_EQ(lps.getPairs(1).back()[1], (Cell::get(80)));
+   ASSERT_EQ(lps.getPairs(1).front()[0], 0);
+   ASSERT_EQ(lps.getPairs(1).front()[1], 8);
+   ASSERT_EQ(lps.getPairs(1).back()[0], 72);
+   ASSERT_EQ(lps.getPairs(1).back()[1], 80);
 
-   ASSERT_EQ(lps.getPairs(9).front()[0], (Cell::get(0)));
-   ASSERT_EQ(lps.getPairs(9).front()[1], (Cell::get(8)));
-   ASSERT_EQ(lps.getPairs(9).back()[0], (Cell::get(72)));
-   ASSERT_EQ(lps.getPairs(9).back()[1], (Cell::get(80)));
+   ASSERT_EQ(lps.getPairs(9).front()[0], 0);
+   ASSERT_EQ(lps.getPairs(9).front()[1], 8);
+   ASSERT_EQ(lps.getPairs(9).back()[0], 72);
+   ASSERT_EQ(lps.getPairs(9).back()[1], 80);
 }
 
 TEST(LockedPairsTest, Count)

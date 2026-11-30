@@ -5,19 +5,15 @@
 #include "UniqueSorted.h"
 #include <algorithm>
 #include <ostream>
+#include <stdexcept>
 
 using namespace Sudoku;
 using namespace Utilities;
 
 // Locked Pair
 
-LockedPair::LockedPair(Value value, const Cell &cell0, const Cell &cell1) : m_value(value), m_cells{cell0, cell1}
+LockedPair::LockedPair(Value value, Field cell0, Field cell1) : m_value(value), m_fields{cell0, cell1}
 {
-   // Order the cells
-   if (m_cells[0] > m_cells[1])
-   {
-      std::swap(m_cells[0], m_cells[1]);
-   }
 }
 
 Value LockedPair::getValue() const
@@ -25,19 +21,27 @@ Value LockedPair::getValue() const
    return m_value;
 }
 
-const Cell &LockedPair::operator[](int pos) const
+Field LockedPair::operator[](int pos) const
 {
-   return m_cells.at(pos);
+   if (pos == 0)
+   {
+      return m_fields.fieldMin;
+   }
+   else if (pos == 1)
+   {
+      return m_fields.fieldMax;
+   }
+   throw std::runtime_error("Lockedpair invalid indes");
 }
 
-std::span<const Cell> LockedPair::getCells() const
+OrderedFieldPair LockedPair::getCells() const
 {
-   return m_cells;
+   return m_fields;
 }
 
 std::ostream &operator<<(std::ostream &os, const Sudoku::LockedPair &lp)
 {
-   os << lp[0] << " <=> " << lp[1] << " (v" << lp.getValue() << ")";
+   os << Cell::get(lp[0]) << " <=> " << Cell::get(lp[1]) << " (v" << lp.getValue() << ")";
    return os;
 }
 
@@ -51,7 +55,7 @@ LockedPairs::LockedPairs(const FieldsInfo &finfo)
       const auto links = blf.getLinks(value);
       for (const auto link : links)
       {
-         m_lockedPairs[value].emplace_back(value, link.cellMin, link.cellMax);
+         m_lockedPairs[value].emplace_back(value, link.cellMin.field, link.cellMax.field);
       }
    }
 

@@ -21,10 +21,10 @@ std::string GetName()
 void collectCandidates(const FieldsInfo &finfo, Value value, const XWing &xWing, FieldValues &fieldValues)
 {
    FieldBits fixedFields;
-   fixedFields.set(xWing.lockedPair0[0].field);
-   fixedFields.set(xWing.lockedPair0[1].field);
-   fixedFields.set(xWing.lockedPair1[0].field);
-   fixedFields.set(xWing.lockedPair1[1].field);
+   fixedFields.set(xWing.lockedPair0[0]);
+   fixedFields.set(xWing.lockedPair0[1]);
+   fixedFields.set(xWing.lockedPair1[0]);
+   fixedFields.set(xWing.lockedPair1[1]);
    const auto activeFields = finfo.getHouseFields(xWing.house0) & ~fixedFields & finfo.getActiveFieldsWithValue(value);
    const auto prvSize = fieldValues.size();
    fieldValues.add(activeFields, value);
@@ -42,7 +42,7 @@ void collectCandidates(const FieldsInfo &finfo, Value value, const XWing &xWing,
 
 bool IsSimpleLineLockedPair(const LockedPair &lp)
 {
-   const auto visibility = Visibility::areVisibleVia(lp[0], lp[1]);
+   const auto visibility = Visibility::areVisibleVia(Cell::get(lp[0]), Cell::get(lp[1]));
    if (visibility.size() != 1)
    {
       return false;
@@ -50,19 +50,19 @@ bool IsSimpleLineLockedPair(const LockedPair &lp)
    return visibility.at(0) != HouseType::Box;
 }
 
-std::optional<House> getWeakConnectionVisibility(const Cell &cell0, const Cell &cell1)
+std::optional<House> getWeakConnectionVisibility(Field cell0, Field cell1)
 {
    if (cell0 == cell1)
    {
       return {};
    }
-   const auto visibility = Visibility::areVisibleVia(cell0, cell1);
+   const auto visibility = Visibility::areVisibleVia(Cell::get(cell0), Cell::get(cell1));
    if (visibility.size() == 1)
    {
       const auto type = visibility.front();
       if (type != HouseType::Box)
       {
-         return {House::getFromCellaAndType(cell0, type)};
+         return {House::getFromCellaAndType(Cell::get(cell0), type)};
       }
    }
    return {};

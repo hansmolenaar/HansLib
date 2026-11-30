@@ -2,6 +2,7 @@
 
 #include "Cell.h"
 #include "FieldsInfo.h"
+#include "OrderedFieldPair.h"
 #include "SudokuDefines.h"
 
 #include <span>
@@ -14,16 +15,16 @@ class CandidatesGrid;
 class LockedPair
 {
  public:
-   LockedPair(Value, const Cell &, const Cell &);
+   LockedPair(Value, Field, Field);
    Value getValue() const;
-   const Cell &operator[](int) const;
-   std::span<const Cell> getCells() const;
+   Field operator[](int) const;
+   OrderedFieldPair getCells() const;
 
    auto operator<=>(const LockedPair &) const = default;
 
  private:
    Value m_value = ValueUndefined;
-   std::array<Cell, 2> m_cells;
+   OrderedFieldPair m_fields;
 };
 
 class LockedPairs
