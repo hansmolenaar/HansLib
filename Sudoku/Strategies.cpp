@@ -6,6 +6,8 @@
 #include "StrategyNakedTuple.h"
 #include "StrategySimpleColoring.h"
 #include "StrategyXWing.h"
+#include "StrategyYWing.h"
+
 using namespace Sudoku;
 
 namespace
@@ -23,7 +25,7 @@ auto concat_arrays(const std::array<T, N> &a, const std::array<T, M> &b)
 
 constexpr size_t numSimpleStrategies = 2;
 constexpr size_t numMediumStrategies = 3;
-constexpr size_t numHardStrategies = 2;
+constexpr size_t numHardStrategies = 3;
 
 std::array<IStrategy *, numSimpleStrategies> getSimple()
 {
@@ -52,7 +54,9 @@ std::array<IStrategy *, numSimpleStrategies + numMediumStrategies + numHardStrat
 {
    static StrategyXWing strategyXWing;
    static StrategySimpleColoring strategySimpleColoring;
-   static std::array<IStrategy *, numHardStrategies> hardOnly{&strategyXWing, &strategySimpleColoring};
+   static StrategyYWing strategyYWing;
+   static std::array<IStrategy *, numHardStrategies> hardOnly{&strategyXWing, &strategySimpleColoring, &strategyYWing};
+
    static std::array<IStrategy *, numSimpleStrategies + numMediumStrategies + numHardStrategies> hard =
        concat_arrays<IStrategy *, numSimpleStrategies + numMediumStrategies, numHardStrategies>(getMedium(), hardOnly);
    return hard;

@@ -19,8 +19,10 @@ class BivalueFields
    std::vector<Field> getFieldsContaining(Value, Value) const;
    std::vector<Field> getFieldsContaining(const OrderedValuePair &) const;
    std::vector<OrderedFieldPair> getFieldPairsContaining(const OrderedValuePair &) const;
+   FieldBits getAllBivalueFields() const;
 
  private:
+   FieldBits m_bivalueFields;
    std::array<std::vector<Field>, NumValue + 1> m_fields;
    std::vector<OrderedValuePair> m_pairs;
 };

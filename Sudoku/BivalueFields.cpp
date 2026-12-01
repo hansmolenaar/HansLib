@@ -23,6 +23,8 @@ BivalueFields ::BivalueFields(const CandidatesGrid &grid)
       {
          continue;
       }
+      m_bivalueFields.set(field);
+
       std::array<Value, 2> valuePair;
       size_t pos = 0;
       for (const Value value : SudokuUtils::ValueBitsToRange(values))
@@ -81,4 +83,8 @@ std::vector<OrderedFieldPair> BivalueFields::getFieldPairsContaining(const Order
       }
    }
    return result;
+}
+FieldBits BivalueFields::getAllBivalueFields() const
+{
+   return m_bivalueFields;
 }

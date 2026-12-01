@@ -40,9 +40,7 @@ class FieldsInfo
    const CandidatesGrid *m_grid;
 
    // Mutable
-   std::array<FieldBits, NumValue + 1> m_activeFieldswithValue;
    std::array<FieldBits, NumValue + 1> m_fieldswithValue;
-   FieldBits m_activeFields;
    FieldBits m_solvedFields;
    BilocationFields m_bilocationFields;
    BivalueFields m_bivalueFields;

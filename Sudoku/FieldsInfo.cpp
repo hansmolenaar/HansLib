@@ -20,10 +20,8 @@ void FieldsInfo::update()
 {
    // Clear all mutable data and ...
    m_solvedFields.reset();
-   m_activeFields.reset();
    for (Value value : ValueAll)
    {
-      m_activeFieldswithValue[value].reset();
       m_fieldswithValue[value].reset();
    }
 
@@ -34,14 +32,6 @@ void FieldsInfo::update()
       if (candidates.isSolved())
       {
          m_solvedFields.set(field);
-      }
-      else
-      {
-         m_activeFields.set(field);
-         for (Value value : candidates)
-         {
-            m_activeFieldswithValue[value].set(field);
-         }
       }
 
       for (Value value : candidates)
@@ -71,12 +61,12 @@ FieldBits FieldsInfo::getHouseFields(const House &house) const
 
 FieldBits FieldsInfo::getActiveFieldsWithValue(Value value) const
 {
-   return m_activeFieldswithValue.at(value);
+   return ~m_solvedFields & m_fieldswithValue.at(value);
 }
 
 FieldBits FieldsInfo::getActiveFields() const
 {
-   return m_activeFields;
+   return ~m_solvedFields;
 }
 
 FieldBits FieldsInfo::getSolvedFields() const
