@@ -35,12 +35,10 @@ BivalueFields ::BivalueFields(const CandidatesGrid &grid)
       }
       MyAssert(pos == 2);
       m_pairs.emplace_back(valuePair[0], valuePair[1]);
+      m_fieldBits[valuePair[0]].set(field);
+      m_fieldBits[valuePair[1]].set(field);
    }
    UniqueSorted(m_pairs);
-   for (Value value : ValueAll)
-   {
-      str::sort(m_fields[value]);
-   }
 }
 
 const std::vector<OrderedValuePair> &BivalueFields::get() const
@@ -87,4 +85,14 @@ std::vector<OrderedFieldPair> BivalueFields::getFieldPairsContaining(const Order
 FieldBits BivalueFields::getAllBivalueFields() const
 {
    return m_bivalueFields;
+}
+
+FieldBits BivalueFields::getFieldBitsContainingValue(Value value) const
+{
+   return m_fieldBits.at(value);
+}
+
+FieldBits BivalueFields::getFieldBitsContainingValues(Value value1, Value value2) const
+{
+   return getFieldBitsContainingValue(value1) & getFieldBitsContainingValue(value2);
 }

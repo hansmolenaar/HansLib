@@ -57,21 +57,16 @@ void StrategyYWing::collect(const FieldsInfo &finfo, FieldValues &result)
          {
             continue;
          }
-         const auto &valueMinFields = bvf.getFieldsContaining(vmin, value);
-         const auto &valueMaxFields = bvf.getFieldsContaining(vmax, value);
-         if (valueMinFields.empty() || valueMaxFields.empty())
+         const auto &valueMinFields = bvf.getFieldBitsContainingValues(vmin, value) & finfo.getVisibleFields(hinge);
+         const auto &valueMaxFields = bvf.getFieldBitsContainingValues(vmax, value) & finfo.getVisibleFields(hinge);
+         if (valueMinFields.none() || valueMaxFields.none())
          {
             continue;
          }
-         for (Field fmin : valueMinFields)
+         for (Field fmin : SudokuUtils::FieldBitsToRange(valueMinFields))
          {
-            for (Field fmax : valueMaxFields)
+            for (Field fmax : SudokuUtils::FieldBitsToRange(valueMaxFields))
             {
-               // TODO test with field bits
-               if (!Visibility::areVisible(hinge, fmin) || !Visibility::areVisible(hinge, fmax))
-               {
-                  continue;
-               }
                if (Visibility::areVisible(fmin, fmax))
                {
                   continue;
