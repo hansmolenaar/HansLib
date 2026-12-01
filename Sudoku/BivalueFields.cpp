@@ -6,11 +6,6 @@
 #include "UniqueSorted.h"
 #include "Visibility.h"
 
-#include <algorithm>
-#include <iterator>
-
-namespace str = std::ranges;
-
 using namespace Sudoku;
 using namespace Utilities;
 
@@ -29,7 +24,6 @@ BivalueFields ::BivalueFields(const CandidatesGrid &grid)
       size_t pos = 0;
       for (const Value value : SudokuUtils::ValueBitsToRange(values))
       {
-         m_fields.at(value).push_back(field);
          valuePair.at(pos) = value;
          ++pos;
       }
@@ -46,26 +40,9 @@ const std::vector<OrderedValuePair> &BivalueFields::get() const
    return m_pairs;
 }
 
-const std::vector<Field> &BivalueFields::getFieldsContaining(Value value) const
-{
-   return m_fields.at(value);
-}
-
-std::vector<Field> BivalueFields::getFieldsContaining(Value value1, Value value2) const
-{
-   std::vector<Field> result;
-   str::set_intersection(m_fields.at(value1), m_fields.at(value2), std::back_inserter(result));
-   return result;
-}
-
-std::vector<Field> BivalueFields::getFieldsContaining(const OrderedValuePair &ovp) const
-{
-   return getFieldsContaining(ovp.valueMin, ovp.valueMax);
-}
-
 std::vector<OrderedFieldPair> BivalueFields::getFieldPairsContaining(const OrderedValuePair &ovp) const
 {
-   const auto &fields = getFieldsContaining(ovp);
+   const auto fields = SudokuUtils::FieldBitsToVector(getFieldBitsContaining(ovp));
    const size_t nFields = fields.size();
    std::vector<OrderedFieldPair> result;
    for (size_t n0 = 0; n0 < nFields; ++n0)
@@ -82,6 +59,7 @@ std::vector<OrderedFieldPair> BivalueFields::getFieldPairsContaining(const Order
    }
    return result;
 }
+
 FieldBits BivalueFields::getAllBivalueFields() const
 {
    return m_bivalueFields;
@@ -95,4 +73,9 @@ FieldBits BivalueFields::getFieldBitsContainingValue(Value value) const
 FieldBits BivalueFields::getFieldBitsContainingValues(Value value1, Value value2) const
 {
    return getFieldBitsContainingValue(value1) & getFieldBitsContainingValue(value2);
+}
+
+FieldBits BivalueFields::getFieldBitsContaining(const OrderedValuePair &ovp) const
+{
+   return getFieldBitsContainingValues(ovp.valueMin, ovp.valueMax);
 }
