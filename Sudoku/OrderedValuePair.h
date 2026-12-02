@@ -16,3 +16,5 @@ struct OrderedValuePair
 };
 
 } // namespace Sudoku
+
+std::ostream &operator<<(std::ostream &, const Sudoku::OrderedValuePair &);

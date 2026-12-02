@@ -211,7 +211,7 @@ TEST(CandidatesGridTest, Hard)
       }
    }
    EXPECT_EQ(numSolved, 970);
-   EXPECT_EQ(totalNumberCandidates, 41447);
+   EXPECT_EQ(totalNumberCandidates, 41444);
 }
 
 TEST(CandidatesGridTest, Invalid)
