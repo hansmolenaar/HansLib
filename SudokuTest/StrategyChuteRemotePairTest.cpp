@@ -26,3 +26,18 @@ TEST(StrategyChuteRemotePairTest, Basics)
    // TestUtils::ShowStrategy(strategy, grid);
    TestUtils::CheckStrategy(strategy, grid, {6, 0});
 }
+
+TEST(StrategyChuteRemotePairTest, WithSolvedValue)
+{
+   CandidatesGrid grid;
+
+   grid.setCandidates(0, 0, {1, 2});
+   grid.setCandidates(2, 8, {1, 2});
+   grid.setCandidates(1, 3, {3, 4, 5});
+   grid.setGiven(1, 4, 1);
+   grid.setCandidates(1, 5, {3, 4, 5});
+
+   StrategyChuteRemotePair strategy;
+   // TestUtils::ShowStrategy(strategy, grid);
+   TestUtils::CheckStrategy(strategy, grid, {6, 0});
+}

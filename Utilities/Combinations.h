@@ -2,6 +2,7 @@
 
 #include <numeric>
 #include <span>
+#include <string>
 #include <vector>
 
 #include "MyAssert.h"
@@ -19,7 +20,8 @@ template <typename T> class Combinations
        : m_N(allValues.size()), m_r(r), m_positions(m_r), m_original(allValues),
          m_values(allValues.begin(), allValues.begin() + r)
    {
-      MyAssert(m_r <= m_N);
+      MyAssert(m_r <= m_N,
+               "Combinations expect r < N, actual values: " + std::to_string(r) + " and " + std::to_string(m_N));
       std::iota(m_positions.begin(), m_positions.end(), 1);
    }
 

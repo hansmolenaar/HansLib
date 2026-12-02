@@ -33,7 +33,7 @@ struct ChuteRemotePair
 std::optional<ChuteRemotePair> isChuteRemotePair(const FieldsInfo &finfo, const std::vector<Field> &fields2,
                                                  ChuteType chuteType, const OrderedValuePair &ovp)
 {
-   MyAssert(fields2.size() == 2);
+   MyAssert(fields2.size() == 2, "isChuteRemotePair expect 2 fields, actual: " + std::to_string(fields2.size()));
    ChuteRemotePair crp{ovp};
    crp.field1 = fields2[0];
    crp.field2 = fields2[1];
@@ -52,7 +52,7 @@ std::optional<ChuteRemotePair> isChuteRemotePair(const FieldsInfo &finfo, const 
        chuteFields & ~topoloogy.getVisibleFields(crp.field1) & ~topoloogy.getVisibleFields(crp.field2);
    invisibleFields.reset(crp.field1);
    invisibleFields.reset(crp.field2);
-   MyAssert(invisibleFields.count() == 3);
+   MyAssert(invisibleFields.count() == 3, "Expect 3 visible fields");
    const bool containsVmin = (invisibleFields & finfo.getFieldsWithValue(ovp.valueMin)).any();
    const bool containsVmax = (invisibleFields & finfo.getFieldsWithValue(ovp.valueMax)).any();
    if (containsVmin != containsVmax)
@@ -88,13 +88,6 @@ void CollectCandidates(const FieldsInfo &finfo, const ChuteRemotePair &crp, Fiel
 
 void StrategyChuteRemotePair::collect(const FieldsInfo &finfo, FieldValues &fieldValues)
 {
-   // Loop over chute
-   //    any pair of bivalue cells in chute?
-   //    Are they on different line-houses?
-   //    Determine 'middle' cells -> cells in the chute that are not visible to the bivalue cells
-   //    Do they contains exactly one of the bivalues?
-   //    Remove that value from all cells visible to the bivalue cells in the chute
-
    const auto &bivalueFields = finfo.getBivalueFields();
    for (auto chute : ChuteAll)
    {
@@ -117,7 +110,7 @@ void StrategyChuteRemotePair::collect(const FieldsInfo &finfo, FieldValues &fiel
          Combinations<Value> combinations(fields, 2);
          do
          {
-            const auto crp = isChuteRemotePair(finfo, fields, chute, ovp);
+            const auto crp = isChuteRemotePair(finfo, combinations(), chute, ovp);
             if (crp.has_value())
             {
                CollectCandidates(finfo, crp.value(), fieldValues);
