@@ -15,12 +15,11 @@ using namespace Utilities;
 
 TEST(FieldsInfoTest, GetHouseFields)
 {
-   CandidatesGrid grid;
-   FieldsInfo finfo(grid);
+   const GridTopology topology;
 
    for (const auto &house : House::getAllHouses())
    {
-      const FieldBits &fb = finfo.getHouseFields(house);
+      const FieldBits &fb = topology.getHouseFields(house);
       ASSERT_EQ(fb.count(), 9);
    }
 }
@@ -71,7 +70,7 @@ TEST(FieldsInfoTest, GetSolvedCells)
    CandidatesGrid grid;
    FieldsInfo finfo(grid);
    const House house{HouseType::Box, 8};
-   const auto houseFields = finfo.getHouseFields(house);
+   const auto houseFields = finfo.getTopology().getHouseFields(house);
    FieldBits activeFields = finfo.getActiveFields() & houseFields;
    ASSERT_EQ(activeFields.count(), NumCellsInHouse);
 
@@ -92,12 +91,10 @@ TEST(FieldsInfoTest, GetSolvedCells)
 
 TEST(FieldsInfoTest, GetVisibleFields)
 {
-   const CandidatesGrid grid = TestModels::getSolvedGrid();
-   FieldsInfo finfo(grid);
-
+   const GridTopology topology;
    for (Field field : FieldAll)
    {
-      const auto visible = finfo.getVisibleFields(field);
+      const auto visible = topology.getVisibleFields(field);
       ASSERT_EQ(visible.count(), 20);
       ASSERT_FALSE(visible.test(field));
    }
@@ -105,27 +102,24 @@ TEST(FieldsInfoTest, GetVisibleFields)
 
 TEST(FieldsInfoTest, GetAllVisibleFields)
 {
-   const CandidatesGrid grid = TestModels::getSolvedGrid();
-   FieldsInfo finfo(grid);
+   const GridTopology topology;
    FieldBits cells;
    cells.set(0);
 
-   FieldBits visibleFields = finfo.getAllVisibleFields(cells);
+   FieldBits visibleFields = topology.getAllVisibleFields(cells);
    ASSERT_EQ(visibleFields.count(), 20);
 
    cells.set(1);
-   visibleFields = finfo.getAllVisibleFields(cells);
+   visibleFields = topology.getAllVisibleFields(cells);
    ASSERT_EQ(visibleFields.count(), 27); // 6 new cells in column + cell(0)
 }
 
 TEST(VisibilityTest, VisibleFields)
 {
-   const CandidatesGrid grid;
-   const FieldsInfo finfo(grid);
-
+   const GridTopology topology;
    for (Field field : FieldAll)
    {
-      const FieldBits visibleFields = finfo.getVisibleFields(field);
+      const FieldBits visibleFields = topology.getVisibleFields(field);
       ASSERT_FALSE(visibleFields.test(field));
       ASSERT_EQ(visibleFields.count(), NumVisibleCellls);
       for (Field visibleField : FieldAll | std::views::filter(Bitset{visibleFields}))

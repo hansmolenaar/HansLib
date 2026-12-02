@@ -19,14 +19,11 @@ class FieldsInfo
    void update();
    const CandidatesGrid &getGrid() const;
    const GridTopology &getTopology() const;
-   FieldBits getHouseFields(const House &) const;
 
    FieldBits getFieldsWithValue(Value) const;
    FieldBits getActiveFieldsWithValue(Value) const;
    FieldBits getActiveFields() const;
    FieldBits getSolvedFields() const;
-   FieldBits getVisibleFields(Field) const;
-   FieldBits getAllVisibleFields(const FieldBits &) const;
 
    const BilocationFields &getBilocationFields() const;
    const BivalueFields &getBivalueFields() const;

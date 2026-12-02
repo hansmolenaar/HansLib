@@ -15,7 +15,7 @@ void StrategyNakedSingle::collect(const FieldsInfo &finfo, FieldValues &result)
    for (Field field : SudokuUtils::FieldBitsToRange(solvedFields))
    {
       const Value value = grid[field].tryGetSolvedValue().value();
-      auto visibleFields = finfo.getVisibleFields(field) & finfo.getActiveFieldsWithValue(value);
+      auto visibleFields = finfo.getTopology().getVisibleFields(field) & finfo.getActiveFieldsWithValue(value);
       const auto prvSize = result.size();
       result.add(visibleFields, value);
       if (Logging::getDoLog() && prvSize != result.size())

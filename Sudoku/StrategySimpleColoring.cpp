@@ -30,8 +30,8 @@ void StrategySimpleColoring::collectSees2ColorsCandidates(const FieldsInfo &finf
    const auto cellsGreen = colors.getFieldsWithColor(Color::Green);
    const auto cellsBlue = colors.getFieldsWithColor(Color::Blue);
 
-   const auto seesBlue = finfo.getAllVisibleFields(cellsBlue);
-   const auto seesGreen = finfo.getAllVisibleFields(cellsGreen);
+   const auto seesBlue = finfo.getTopology().getAllVisibleFields(cellsBlue);
+   const auto seesGreen = finfo.getTopology().getAllVisibleFields(cellsGreen);
    auto fields = seesBlue & seesGreen;
    fields &= ~cellsToIgnore;
    fields &= finfo.getFieldsWithValue(value);
@@ -99,11 +99,11 @@ void StrategySimpleColoring::collectOneColorEmptiesHouse(const FieldsInfo &finfo
    const FieldBits fieldsValue = finfo.getActiveFieldsWithValue(value);
    const auto fieldsBlue = colors.getFieldsWithColor(Color::Blue);
    const auto fieldsGreen = colors.getFieldsWithColor(Color::Green);
-   const auto visibleFieldsBlue = finfo.getAllVisibleFields(fieldsBlue);
-   const auto visibleFieldsGreen = finfo.getAllVisibleFields(fieldsGreen);
+   const auto visibleFieldsBlue = finfo.getTopology().getAllVisibleFields(fieldsBlue);
+   const auto visibleFieldsGreen = finfo.getTopology().getAllVisibleFields(fieldsGreen);
    for (const House &house : House::getAllHouses())
    {
-      const auto &fieldsInHouse = finfo.getHouseFields(house);
+      const auto &fieldsInHouse = finfo.getTopology().getHouseFields(house);
       if ((fieldsInHouse & cellsToIgnore).any())
       {
          // House contains part of the chain, we can ignore it

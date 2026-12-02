@@ -42,3 +42,27 @@ TEST(ChuteTest, FieldBits)
    ASSERT_TRUE(fbits.at(std::to_underlying(ChuteType::Horizontal2)).test(80));
    ASSERT_TRUE(fbits.at(std::to_underlying(ChuteType::Vertical2)).test(80));
 }
+
+TEST(ChuteTest, ToLineHouse)
+{
+   House house = Chute::toLineHouse(ChuteType::Horizontal0, 0);
+   ASSERT_EQ(house.houseType, HouseType::Row);
+   ASSERT_EQ(house.houseIndex, 0);
+
+   house = Chute::toLineHouse(ChuteType::Vertical0, 0);
+   ASSERT_EQ(house.houseType, HouseType::Col);
+   ASSERT_EQ(house.houseIndex, 0);
+
+   house = Chute::toLineHouse(ChuteType::Horizontal2, 80);
+   ASSERT_EQ(house.houseType, HouseType::Row);
+   ASSERT_EQ(house.houseIndex, 8);
+
+   house = Chute::toLineHouse(ChuteType::Vertical2, 80);
+   ASSERT_EQ(house.houseType, HouseType::Col);
+   ASSERT_EQ(house.houseIndex, 8);
+}
+
+TEST(ChuteTest, ToLineHouseFailure)
+{
+   ASSERT_ANY_THROW(Chute::toLineHouse(ChuteType::Horizontal1, 80));
+}

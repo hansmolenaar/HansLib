@@ -26,7 +26,8 @@ void collectCandidates(const FieldsInfo &finfo, Value value, const XWing &xWing,
    fixedFields.set(xWing.lockedPair0.fieldMax);
    fixedFields.set(xWing.lockedPair1.fieldMin);
    fixedFields.set(xWing.lockedPair1.fieldMax);
-   const auto activeFields = finfo.getHouseFields(xWing.house0) & ~fixedFields & finfo.getActiveFieldsWithValue(value);
+   const auto activeFields =
+       finfo.getTopology().getHouseFields(xWing.house0) & ~fixedFields & finfo.getActiveFieldsWithValue(value);
    const auto prvSize = fieldValues.size();
    fieldValues.add(activeFields, value);
    const auto change = fieldValues.size() - prvSize;

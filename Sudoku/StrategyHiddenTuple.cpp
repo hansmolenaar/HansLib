@@ -50,7 +50,7 @@ bool IsHiddenTuple(const FieldsInfo &finfo, const House &house, std::span<const 
    {
       valueBits.set(v);
    }
-   const auto activeHouseFields = finfo.getHouseFields(house) & finfo.getActiveFields();
+   const auto activeHouseFields = finfo.getTopology().getHouseFields(house) & finfo.getActiveFields();
    const CellContainsAnyValue containsHiddenTuple{finfo.getGrid(), valueBits};
    const Index count = str::count_if(FieldAll | std::views::filter(Bitset{activeHouseFields}), containsHiddenTuple);
    return (count == size);
@@ -64,7 +64,7 @@ FieldValueCount CollectCandidates(const FieldsInfo &finfo, const House &house, s
    boost::container::static_vector<Value, NumValue> activeValues;
    str::copy_if(ValueAll, std::back_inserter(activeValues), IsNotContained(candidateTuple));
 
-   const auto houseFields = finfo.getHouseFields(house);
+   const auto houseFields = finfo.getTopology().getHouseFields(house);
    FieldBits activeFields;
    for (Value value : candidateTuple)
    {
@@ -104,7 +104,7 @@ FieldValueCount CollectCandidates(const FieldsInfo &finfo, const House &house, s
 FieldValueCount CollectHouse(const FieldsInfo &finfo, const House &house, Index size, FieldValues &fvs)
 {
    FieldValueCount count = 0;
-   const auto houseFields = finfo.getHouseFields(house);
+   const auto houseFields = finfo.getTopology().getHouseFields(house);
    std::vector<Value> activeCandidates;
    for (Value value : ValueAll)
    {

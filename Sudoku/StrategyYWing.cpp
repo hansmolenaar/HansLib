@@ -28,8 +28,8 @@ struct YWing
 
 bool IsYWing(const FieldsInfo &finfo, YWing &ywing)
 {
-   const auto visible1 = finfo.getVisibleFields(ywing.wing1);
-   const auto visible2 = finfo.getVisibleFields(ywing.wing2);
+   const auto visible1 = finfo.getTopology().getVisibleFields(ywing.wing1);
+   const auto visible2 = finfo.getTopology().getVisibleFields(ywing.wing2);
    ywing.commonActiveFields = visible1 & visible2 & finfo.getActiveFields();
    ywing.commonActiveFields.reset(ywing.hinge);
    return ywing.commonActiveFields.any();
@@ -57,8 +57,10 @@ void StrategyYWing::collect(const FieldsInfo &finfo, FieldValues &result)
          {
             continue;
          }
-         const auto &valueMinFields = bvf.getFieldBitsContainingValues(vmin, value) & finfo.getVisibleFields(hinge);
-         const auto &valueMaxFields = bvf.getFieldBitsContainingValues(vmax, value) & finfo.getVisibleFields(hinge);
+         const auto &valueMinFields =
+             bvf.getFieldBitsContainingValues(vmin, value) & finfo.getTopology().getVisibleFields(hinge);
+         const auto &valueMaxFields =
+             bvf.getFieldBitsContainingValues(vmax, value) & finfo.getTopology().getVisibleFields(hinge);
          if (valueMinFields.none() || valueMaxFields.none())
          {
             continue;

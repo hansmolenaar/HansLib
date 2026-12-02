@@ -27,19 +27,20 @@ std::optional<House> StrategyIntersectionElimination::TryGetIntersectionHouse(Ho
    MyAssert(size >= 2 && size <= 3);
    const Cell cell1 = Cell::get(SudokuUtils::FirstField(fields));
    const House houseIn = House::getFromCellaAndType(cell1, houseTypeIn);
-   MyAssert((fields & finfo.getHouseFields(houseIn)).count() == size);
+   const auto &topology = finfo.getTopology();
+   MyAssert((fields & topology.getHouseFields(houseIn)).count() == size);
 
    House houseOut;
    if (houseTypeIn == HouseType::Box)
    {
       // Row or Col
       houseOut = House::getFromCellaAndType(cell1, HouseType::Row);
-      if ((fields & finfo.getHouseFields(houseOut)).count() == size)
+      if ((fields & topology.getHouseFields(houseOut)).count() == size)
       {
          return houseOut;
       }
       houseOut = House::getFromCellaAndType(cell1, HouseType::Col);
-      if ((fields & finfo.getHouseFields(houseOut)).count() == size)
+      if ((fields & topology.getHouseFields(houseOut)).count() == size)
       {
          return houseOut;
       }
@@ -48,7 +49,7 @@ std::optional<House> StrategyIntersectionElimination::TryGetIntersectionHouse(Ho
    {
       // Only box possible
       houseOut = House::getFromCellaAndType(cell1, HouseType::Box);
-      if ((fields & finfo.getHouseFields(houseOut)).count() == size)
+      if ((fields & topology.getHouseFields(houseOut)).count() == size)
       {
          return houseOut;
       }
@@ -61,7 +62,8 @@ FieldValueCount StrategyIntersectionElimination::collectHouse(const FieldsInfo &
                                                               FieldValues &fieldValues)
 {
    FieldValueCount result = 0;
-   const auto houseFields = finfo.getHouseFields(house);
+   const auto &topology = finfo.getTopology();
+   const auto houseFields = topology.getHouseFields(house);
    for (Value value : ValueAll)
    {
       const auto activeFieldsWithValue = finfo.getActiveFieldsWithValue(value);
@@ -73,7 +75,7 @@ FieldValueCount StrategyIntersectionElimination::collectHouse(const FieldsInfo &
              TryGetIntersectionHouse(house.houseType, fieldsWithValueInHouse, finfo);
          if (intersectionHouse.has_value())
          {
-            const auto intersectionHouseFields = finfo.getHouseFields(intersectionHouse.value());
+            const auto intersectionHouseFields = topology.getHouseFields(intersectionHouse.value());
             const auto fieldsToCancel = intersectionHouseFields & activeFieldsWithValue & ~fieldsWithValueInHouse;
             const auto prvSize = fieldValues.size();
             result += fieldValues.add(fieldsToCancel, value);

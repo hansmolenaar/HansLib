@@ -57,7 +57,7 @@ std::vector<std::string> ToStrings(const CandidatesGrid &grid, candidatesToStrin
       result.push_back({});
 
       const House house{HouseType::Row, row};
-      const auto houseFields = finfo.getHouseFields(house);
+      const auto houseFields = finfo.getTopology().getHouseFields(house);
       for (Field field : SudokuUtils::FieldBitsToRange(houseFields))
       {
          const auto cell = Cell::get(field);
@@ -207,7 +207,7 @@ void CandidatesGrid::checkValidSudoku() const
    {
       ValueBits isUsed;
       ValueBits isSolved;
-      for (Field field : FieldAll | std::views::filter(Bitset{finfo.getHouseFields(house)}))
+      for (Field field : FieldAll | std::views::filter(Bitset{finfo.getTopology().getHouseFields(house)}))
       {
          const auto value = (*this)[field].tryGetSolvedValue();
          if (value.has_value())

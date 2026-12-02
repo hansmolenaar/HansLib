@@ -76,7 +76,7 @@ TEST(StrategyNakedSingleTest, BoxSimple)
    CandidatesGrid grid;
    FieldsInfo finfo(grid);
    const Cell cell(Cell::rowCol2Field(row, col));
-   const auto house = finfo.getHouseFields(House{HouseType::Box, cell.box});
+   const auto house = finfo.getTopology().getHouseFields(House{HouseType::Box, cell.box});
    const Field fieldToSkip = *(FieldAll | std::views::filter(Bitset{house}) | std::views::drop(2)).begin();
    Value val = 0;
    for (Field field : FieldAll | std::views::filter(Bitset{house}))

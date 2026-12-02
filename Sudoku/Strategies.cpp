@@ -1,5 +1,6 @@
 #include "Strategies.h"
 
+#include "StrategyChuteRemotePair.h"
 #include "StrategyHiddenTuple.h"
 #include "StrategyIntersectionElimination.h"
 #include "StrategyNakedSingle.h"
@@ -25,7 +26,7 @@ auto concat_arrays(const std::array<T, N> &a, const std::array<T, M> &b)
 
 constexpr size_t numSimpleStrategies = 2;
 constexpr size_t numMediumStrategies = 3;
-constexpr size_t numHardStrategies = 3;
+constexpr size_t numHardStrategies = 4;
 
 std::array<IStrategy *, numSimpleStrategies> getSimple()
 {
@@ -55,7 +56,9 @@ std::array<IStrategy *, numSimpleStrategies + numMediumStrategies + numHardStrat
    static StrategyXWing strategyXWing;
    static StrategySimpleColoring strategySimpleColoring;
    static StrategyYWing strategyYWing;
-   static std::array<IStrategy *, numHardStrategies> hardOnly{&strategyXWing, &strategySimpleColoring, &strategyYWing};
+   static StrategyChuteRemotePair strategyChuteRemotePair;
+   static std::array<IStrategy *, numHardStrategies> hardOnly{&strategyXWing, &strategySimpleColoring, &strategyYWing,
+                                                              &strategyChuteRemotePair};
 
    static std::array<IStrategy *, numSimpleStrategies + numMediumStrategies + numHardStrategies> hard =
        concat_arrays<IStrategy *, numSimpleStrategies + numMediumStrategies, numHardStrategies>(getMedium(), hardOnly);

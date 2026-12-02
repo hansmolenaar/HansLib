@@ -1,7 +1,9 @@
 #include "GridTopology.h"
 #include "BitsetUtils.h"
 #include "Cell.h"
+#include "Chute.h"
 #include "House.h"
+#include <utility>
 
 using namespace Sudoku;
 using namespace Utilities;
@@ -38,6 +40,9 @@ GridTopology::GridTopology()
       // By convention
       m_visible[field].reset(field);
    }
+
+   // Chutes
+   m_chutes = Chute::getFields();
 }
 
 FieldBits GridTopology::getVisibleFields(Field field) const
@@ -59,4 +64,9 @@ FieldBits GridTopology::getHouseFields(const House &house) const
 {
    const auto pos = getFlatHouseId(house.houseType, house.houseIndex);
    return m_fieldsInHouse.at(pos);
+}
+
+FieldBits GridTopology::getChuteFields(ChuteType chute) const
+{
+   return m_chutes.at(std::to_underlying(chute));
 }

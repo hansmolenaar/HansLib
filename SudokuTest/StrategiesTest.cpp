@@ -31,7 +31,7 @@ TEST(StrategiesTest, All)
       std::cout << s->getName() << "\n";
    }
 #endif
-   ASSERT_EQ(allStrategies.get().size(), 8);
+   ASSERT_EQ(allStrategies.get().size(), 9);
 }
 
 #if false

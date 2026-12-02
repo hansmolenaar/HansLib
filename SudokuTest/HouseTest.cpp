@@ -12,8 +12,7 @@ namespace
 {
 template <typename F> void TestGetHouse(F &&getHouse)
 {
-   CandidatesGrid grid;
-   FieldsInfo finfo(grid);
+   const GridTopology topology;
    std::set<Field> fieldsFound;
 
    for (auto idx : IndexAll)
@@ -21,7 +20,7 @@ template <typename F> void TestGetHouse(F &&getHouse)
       const House &house = getHouse(idx);
       const HouseType houseType = house.houseType;
       MyAssert(house.houseIndex == idx);
-      const auto houseFields = finfo.getHouseFields(house);
+      const auto houseFields = topology.getHouseFields(house);
       for (Field field : SudokuUtils::FieldBitsToRange(houseFields))
       {
          const Cell cell = Cell::get(field);

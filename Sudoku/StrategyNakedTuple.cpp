@@ -35,7 +35,7 @@ void add(const FieldsInfo &finfo, const House &house, std::span<const Field> can
    boost::container::static_vector<Value, NumValue> valuesToRemove(candidatesToRemove.count());
    str::copy_if(ValueAll, valuesToRemove.begin(), Bitset{candidatesToRemove});
 
-   const auto houseFields = finfo.getHouseFields(house);
+   const auto houseFields = finfo.getTopology().getHouseFields(house);
    const auto fields = houseFields & ~SudokuUtils::getFields(candidateTuple);
    const auto prvSize = fieldValues.size();
    for (Value value : valuesToRemove)
@@ -68,7 +68,7 @@ void addBendedTriplets(const FieldsInfo &finfo,
    for (const auto &bnt : xtraLines)
    {
 
-      const auto fieldsInHouse = finfo.getHouseFields(bnt.line) & ~SudokuUtils::getFields(candidateTuple);
+      const auto fieldsInHouse = finfo.getTopology().getHouseFields(bnt.line) & ~SudokuUtils::getFields(candidateTuple);
       for (Value value : SudokuUtils::ValueBitsToRange(bnt.values))
       {
          const auto fields = fieldsInHouse & finfo.getActiveFieldsWithValue(value);
@@ -141,7 +141,7 @@ void CollectHouse(const FieldsInfo &finfo, const House &house, Index tupleSize, 
 {
    const CandidatesGrid &grid = finfo.getGrid();
 
-   const FieldBits houseFields = finfo.getHouseFields(house);
+   const FieldBits houseFields = finfo.getTopology().getHouseFields(house);
    const FieldBits fields = houseFields & finfo.getActiveFields();
    std::vector<Field> activeFields;
    for (Field field : SudokuUtils::FieldBitsToRange(fields))

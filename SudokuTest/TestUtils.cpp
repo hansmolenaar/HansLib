@@ -26,7 +26,7 @@ void TestUtils::CheckFieldInfo(const FieldsInfo &finfoOld)
    ASSERT_EQ(finfoOld.getSolvedFields(), finfo.getSolvedFields());
    for (House h : House::getAllHouses())
    {
-      ASSERT_EQ(finfoOld.getHouseFields(h), finfo.getHouseFields(h));
+      ASSERT_EQ(finfoOld.getTopology().getHouseFields(h), finfo.getTopology().getHouseFields(h));
    }
    for (Value v : ValueAll)
    {

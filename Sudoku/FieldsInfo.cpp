@@ -44,21 +44,6 @@ void FieldsInfo::update()
    m_bivalueFields = BivalueFields(*m_grid);
 }
 
-FieldBits FieldsInfo::getVisibleFields(Field field) const
-{
-   return m_topology.getVisibleFields(field);
-}
-
-FieldBits FieldsInfo::getAllVisibleFields(const FieldBits &fieldBits) const
-{
-   return m_topology.getAllVisibleFields(fieldBits);
-}
-
-FieldBits FieldsInfo::getHouseFields(const House &house) const
-{
-   return m_topology.getHouseFields(house);
-}
-
 FieldBits FieldsInfo::getActiveFieldsWithValue(Value value) const
 {
    return ~m_solvedFields & m_fieldswithValue.at(value);
