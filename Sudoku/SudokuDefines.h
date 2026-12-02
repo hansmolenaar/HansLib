@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <bitset>
 #include <ranges>
 
@@ -45,4 +46,20 @@ enum class LinkType
    Strong,
    Weak
 };
+
+enum class ChuteType : unsigned short
+{
+   Horizontal0,
+   Horizontal1,
+   Horizontal2,
+   Vertical0,
+   Vertical1,
+   Vertical2,
+};
+constexpr Index NumChute = 6;
+constexpr std::array<ChuteType, NumChute> ChuteAll = {ChuteType::Horizontal0, ChuteType::Horizontal1,
+                                                      ChuteType::Horizontal2, ChuteType::Vertical0,
+                                                      ChuteType::Vertical1,   ChuteType::Vertical2};
+constexpr Field NumCellsInChute = 27;
+
 } // namespace Sudoku
