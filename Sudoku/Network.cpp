@@ -37,7 +37,7 @@ std::vector<Network> Network::create(std::span<const Link> links)
 
    std::vector<Network> result;
    FieldBits done;
-   for (Field field = 0; field < NumField; ++field)
+   for (Field field : FieldAll)
    {
       if (done.test(field))
       {

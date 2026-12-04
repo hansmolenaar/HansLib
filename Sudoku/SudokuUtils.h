@@ -36,11 +36,24 @@ inline auto ValueBitsToRange(const ValueBits &vb)
    return ValueAll | std::views::filter(Utilities::Bitset{vb});
 }
 
+template <class OutputIt> inline OutputIt CopyFieldBitsTo(const FieldBits &fb, OutputIt d_first)
+{
+   for (Field field : FieldAll)
+   {
+      if (fb.test(field))
+      {
+         *d_first = field;
+         ++d_first;
+      }
+   }
+   return d_first;
+}
+
 // Convenience function for testing
 inline std::vector<Field> FieldBitsToVector(const FieldBits &fb)
 {
    std::vector<Field> result;
-   std::ranges::copy(FieldBitsToRange(fb), std::back_inserter(result));
+   CopyFieldBitsTo(fb, std::back_inserter(result));
    return result;
 }
 
