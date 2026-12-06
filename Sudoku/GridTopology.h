@@ -16,6 +16,7 @@ class GridTopology
 
    // Does include self
    FieldBits getBoxFields(Field) const;
+   FieldBits getAllBoxFields(FieldBits) const;
 
    FieldBits getVisibleFields(Field, bool = false) const;
    FieldBits getAllVisibleFields(const FieldBits &) const;

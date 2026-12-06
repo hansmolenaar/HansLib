@@ -54,3 +54,19 @@ TEST(VisibilityTest, AreVisibleVia)
    ASSERT_EQ(retval[0], HouseType::Col);
    ASSERT_EQ(retval[1], HouseType::Box);
 }
+
+TEST(VisibilityTest, AreVisibleViaLine)
+{
+   const Field field{Cell::rowCol2Field(0, 0)};
+   auto retval = Visibility::areVisibleViaLine(field, field);
+   ASSERT_FALSE(retval.has_value());
+
+   retval = Visibility::areVisibleViaLine(field, Cell::rowCol2Field(0, 8));
+   ASSERT_EQ(retval.value(), HouseType::Row);
+
+   retval = Visibility::areVisibleViaLine(field, Cell::rowCol2Field(8, 0));
+   ASSERT_EQ(retval.value(), HouseType::Col);
+
+   retval = Visibility::areVisibleViaLine(field, Cell::rowCol2Field(8, 8));
+   ASSERT_FALSE(retval.has_value());
+}

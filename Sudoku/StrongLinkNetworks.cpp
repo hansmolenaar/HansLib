@@ -2,9 +2,15 @@
 #include "BilocationFields.h"
 #include "BivalueFields.h"
 #include "CandidatesGrid.h"
+#include "FieldsInfo.h"
 #include "UniqueSorted.h"
 
 using namespace Sudoku;
+
+StrongLinkNetworks::StrongLinkNetworks(const FieldsInfo &finfo, Value value)
+    : StrongLinkNetworks(finfo.getGrid(), finfo.getBilocationFields(), finfo.getBivalueFields(), value)
+{
+}
 
 StrongLinkNetworks::StrongLinkNetworks(const CandidatesGrid &grid, const BilocationFields &bilocationFields,
                                        const BivalueFields &bivalueFields, Value value)

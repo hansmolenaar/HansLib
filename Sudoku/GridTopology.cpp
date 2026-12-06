@@ -3,6 +3,7 @@
 #include "Cell.h"
 #include "Chute.h"
 #include "House.h"
+#include "SudokuUtils.h"
 #include <utility>
 
 using namespace Sudoku;
@@ -80,4 +81,14 @@ FieldBits GridTopology::getChuteFields(ChuteType chute) const
 FieldBits GridTopology::getBoxFields(Field field) const
 {
    return m_fieldsInHouse[getFlatHouseId(HouseType::Box, Cell::get(field).box)];
+}
+
+FieldBits GridTopology::getAllBoxFields(FieldBits fields) const
+{
+   FieldBits result;
+   for (Field field : SudokuUtils::FieldBitsToRange(fields))
+   {
+      result |= getBoxFields(field);
+   }
+   return result;
 }

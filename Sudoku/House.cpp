@@ -40,6 +40,11 @@ House House::getFromCellaAndType(const Cell &cell, HouseType type)
    }
 }
 
+House House::getFromFieldAndType(Field field, HouseType type)
+{
+   return getFromCellaAndType(Cell::get(field), type);
+}
+
 std::string House::toString(HouseType houseType)
 {
    if (houseType == HouseType::Row)

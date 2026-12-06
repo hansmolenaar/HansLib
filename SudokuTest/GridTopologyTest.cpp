@@ -35,3 +35,23 @@ TEST(GridTopologyTest, VisibleLineFields)
       ASSERT_EQ(fb.count(), 12);
    }
 }
+
+TEST(GridTopologyTest, GetLLBoxFields)
+{
+   const GridTopology topology;
+   FieldBits fields;
+   FieldBits boxes = topology.getAllBoxFields(fields);
+   ASSERT_TRUE(boxes.none());
+
+   fields.set(0);
+   boxes = topology.getAllBoxFields(fields);
+   ASSERT_EQ(boxes.count(), 9);
+
+   fields.set(1);
+   boxes = topology.getAllBoxFields(fields);
+   ASSERT_EQ(boxes.count(), 9);
+
+   fields.set(8);
+   boxes = topology.getAllBoxFields(fields);
+   ASSERT_EQ(boxes.count(), 18);
+}
