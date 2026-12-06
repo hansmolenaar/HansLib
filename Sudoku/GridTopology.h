@@ -24,7 +24,6 @@ class GridTopology
    std::array<FieldBits, NumHouse> m_fieldsInHouse;
    std::array<FieldBits, NumField> m_visible;
    std::array<FieldBits, NumChute> m_chutes;
-   std::array<FieldBits, NumCellsInHouse> m_boxes;
 };
 
 } // namespace Sudoku

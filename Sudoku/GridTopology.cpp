@@ -28,7 +28,6 @@ GridTopology::GridTopology()
       m_fieldsInHouse[getFlatHouseId(HouseType::Row, cell.row)].set(field);
       m_fieldsInHouse[getFlatHouseId(HouseType::Col, cell.col)].set(field);
       m_fieldsInHouse[getFlatHouseId(HouseType::Box, cell.box)].set(field);
-      m_boxes[cell.box].set(field);
    }
 
    // Visibility
@@ -80,5 +79,5 @@ FieldBits GridTopology::getChuteFields(ChuteType chute) const
 
 FieldBits GridTopology::getBoxFields(Field field) const
 {
-   return m_boxes.at(Cell::get(field).box);
+   return m_fieldsInHouse[getFlatHouseId(HouseType::Box, Cell::get(field).box)];
 }
