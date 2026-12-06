@@ -19,6 +19,7 @@ struct RectangleElimination
 
    House line1;
    House line2;
+   House boxToClear;
 };
 
 HouseType OtherHouseLineType(HouseType);
@@ -31,8 +32,6 @@ class StrategyRectangleElimination : public IStrategy
 
    static void collectFromNetwork(const FieldsInfo &, Value, const Network &, FieldValues &);
    static std::optional<RectangleElimination> analyzeBox(Value, Field, FieldBits);
-   static std::optional<RectangleElimination> findHinge(const RectangleElimination &, const Network &,
-                                                        const FieldsInfo &);
 };
 
 } // namespace Sudoku

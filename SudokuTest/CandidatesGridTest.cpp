@@ -210,8 +210,8 @@ TEST(CandidatesGridTest, Hard)
          // std::cout << grid << "\n";
       }
    }
-   EXPECT_EQ(numSolved, 970);
-   EXPECT_EQ(totalNumberCandidates, 41444);
+   EXPECT_EQ(numSolved, 1013);
+   EXPECT_EQ(totalNumberCandidates, 35206);
 }
 
 TEST(CandidatesGridTest, Invalid)

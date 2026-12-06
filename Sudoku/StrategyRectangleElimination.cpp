@@ -1,7 +1,9 @@
 #include "StrategyRectangleElimination.h"
+#include "ColorField.h"
 #include "FieldsInfo.h"
 #include "GridTopology.h"
 #include "House.h"
+#include "Logging.h"
 #include "MyAssert.h"
 #include "StrongLinkNetworks.h"
 #include "SudokuDefines.h"
@@ -22,6 +24,42 @@ std::string GetName()
 {
    return "Rectangle Elimination";
 }
+
+void CollectNetworkValue(RectangleElimination re, const Network &network, const FieldsInfo &finfo,
+                         const ColorField &colorField, const House &box, FieldValues &fieldValues)
+{
+   const GridTopology &topology = finfo.getTopology();
+   const FieldBits wing2Fields = finfo.getActiveFieldsWithValue(re.value) & topology.getHouseFields(re.line2) &
+                                 ~topology.getHouseFields(re.boxToClear);
+   if (wing2Fields.none())
+   {
+      return;
+   }
+   const auto wing1Color = colorField.get(re.wing1);
+   const FieldBits networkFields = colorField.getFieldsWithColor(getOtherColor(wing1Color));
+   for (Field hinge : FieldBitsToRange(networkFields))
+   {
+      re.hinge = hinge;
+      const FieldBits weakLinked = topology.getVisibleFields(hinge) & wing2Fields & ~network.getFields();
+      for (Field wing2 : SudokuUtils::FieldBitsToRange(weakLinked))
+      {
+         re.wing2 = wing2;
+         const auto nChanged = fieldValues.add(wing2, re.value);
+         if (Logging::getDoLog() && nChanged > 0)
+         {
+            Logging logMessage;
+            logMessage.numChanges = nChanged;
+            logMessage.strategyName = GetName();
+            logMessage.info << "Hinge " << Cell::get(re.hinge);
+            logMessage.info << " wing 1 " << Cell::get(re.wing1);
+            logMessage.info << " wing 2 " << Cell::get(re.wing2);
+            logMessage.info << " with value " << re.value;
+            std::cout << logMessage;
+         }
+      }
+   }
+}
+
 }; // namespace
 
 std::string StrategyRectangleElimination::getName() const
@@ -79,6 +117,7 @@ std::optional<RectangleElimination> StrategyRectangleElimination::analyzeBox(Val
    retval.wing1 = wing1;
    retval.line1 = line1.value();
    retval.line2 = line2.value();
+   retval.boxToClear = House::getFromFieldAndType(notVisbleToWing1.front(), HouseType::Box);
    return retval;
 }
 
@@ -109,32 +148,26 @@ void StrategyRectangleElimination::collectFromNetwork(const FieldsInfo &finfo, V
    const GridTopology &topology = finfo.getTopology();
    const FieldBits networkFields = network.getFields();
    const FieldBits boxNetworkFields = topology.getAllBoxFields(networkFields);
+   const ColorField colorField = Network::setColors(network);
 
-   // const ColorField colorField = Network::setColors(network);
    for (Field wing1 : SudokuUtils::FieldBitsToRange(networkFields))
    {
       // field is in the network
       const FieldBits visibleToWing1 =
           ~boxNetworkFields & topology.getVisibleFields(wing1) & finfo.getActiveFieldsWithValue(value);
-      for (Index box : IndexAll)
+      for (Index b : IndexAll)
       {
-         const FieldBits boxBits = topology.getHouseFields(House{HouseType::Box, box});
-         const FieldBits inBox = boxBits & visibleToWing1;
-         if (inBox.none())
+         const House box{HouseType::Box, b};
+         const FieldBits activeBoxFields = topology.getHouseFields(box) & finfo.getActiveFieldsWithValue(value);
+         if ((visibleToWing1 & activeBoxFields).none())
          {
             continue;
          }
+         const auto re = analyzeBox(value, wing1, activeBoxFields);
+         if (re.has_value())
+         {
+            CollectNetworkValue(re.value(), network, finfo, colorField, box, fieldValues);
+         }
       }
-      //      const auto color = colorField.get(field);
    }
-
-   // Divide fields of network in 2 groups according to color
-   //  Loop over over fields in networ
-   //       Find fields with value that are visible, but not in any network box
-   //         Analyze all the boxes: which fields with value are not on the line? Note 1 <= n <= 2. Are they all
-   //         on the same perpendicular line? If so, store that perp line.
-   //           Find field values on that perp line that : are not in the intersection box and  not in any network
-   //           box.
-   //             Is a field value visible to a field in the network with a different color? If so, we are in
-   //             business: mark it for elimination
 }
