@@ -39,15 +39,6 @@ enum class HouseType
 constexpr std::array<HouseType, 3> HouseTypeAll = {HouseType::Row, HouseType::Col, HouseType::Box};
 constexpr Index NumHouse = 3 * NumIndex;
 
-constexpr inline HouseType OtherHouseLineType(HouseType type)
-{
-   if (type == HouseType::Row)
-      return HouseType::Col;
-   if (type == HouseType::Col)
-      return HouseType::Row;
-   throw std::runtime_error("OtherHouseLineType input should be row or col");
-}
-
 using FieldValueCount = unsigned short;
 constexpr FieldValueCount FieldValueCountMax = NumField * NumValue;
 

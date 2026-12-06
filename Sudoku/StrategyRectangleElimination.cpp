@@ -29,7 +29,7 @@ std::string StrategyRectangleElimination::getName() const
    return GetName();
 }
 
-std::optional<RectangleElimination> StrategyRectangleElimination::analyzeBox(Field wing1, FieldBits box)
+std::optional<RectangleElimination> StrategyRectangleElimination::analyzeBox(Value value, Field wing1, FieldBits box)
 {
    MyAssert(!box.test(wing1));
    if (box.none())
@@ -75,10 +75,20 @@ std::optional<RectangleElimination> StrategyRectangleElimination::analyzeBox(Fie
       }
    }
    RectangleElimination retval;
+   retval.value = value;
    retval.wing1 = wing1;
    retval.line1 = line1.value();
    retval.line2 = line2.value();
    return retval;
+}
+
+HouseType Sudoku::OtherHouseLineType(HouseType type)
+{
+   if (type == HouseType::Row)
+      return HouseType::Col;
+   if (type == HouseType::Col)
+      return HouseType::Row;
+   throw std::runtime_error("OtherHouseLineType input should be row or col");
 }
 
 void StrategyRectangleElimination::collect(const FieldsInfo &finfo, FieldValues &fieldValues)
