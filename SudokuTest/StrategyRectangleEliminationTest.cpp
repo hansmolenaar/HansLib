@@ -2,7 +2,6 @@
 
 #include "CandidatesGrid.h"
 #include "FieldsInfo.h"
-#include "Logging.h"
 #include "StrategyRectangleElimination.h"
 #include "TestUtils.h"
 
@@ -42,10 +41,9 @@ TEST(StrategyRectangleEliminationTest, AnalyzeBox_row)
    re = StrategyRectangleElimination::analyzeBox(value, field, box);
    ASSERT_TRUE(re.has_value());
    ASSERT_EQ(re.value().value, value);
-   ASSERT_EQ(re.value().line1.houseIndex, 0);
-   ASSERT_EQ(re.value().line1.houseType, HouseType::Row);
-   ASSERT_EQ(re.value().line2.houseIndex, 7);
-   ASSERT_EQ(re.value().line2.houseType, HouseType::Col);
+   ASSERT_EQ(re.value().wing1, Cell::rowCol2Field(0, 0));
+   ASSERT_EQ(re.value().line1, (House{HouseType::Row, 0}));
+   ASSERT_EQ(re.value().line2, (House{HouseType::Col, 7}));
    ASSERT_EQ(re.value().boxToClear.houseType, HouseType::Box);
    ASSERT_EQ(re.value().boxToClear.houseIndex, 2);
 
@@ -78,10 +76,8 @@ TEST(StrategyRectangleEliminationTest, AnalyzeBox_col)
    re = StrategyRectangleElimination::analyzeBox(value, field, box);
    ASSERT_TRUE(re.has_value());
    ASSERT_EQ(re.value().value, value);
-   ASSERT_EQ(re.value().line1.houseIndex, 0);
-   ASSERT_EQ(re.value().line1.houseType, HouseType::Col);
-   ASSERT_EQ(re.value().line2.houseIndex, 8);
-   ASSERT_EQ(re.value().line2.houseType, HouseType::Row);
+   ASSERT_EQ(re.value().line1, (House{HouseType::Col, 0}));
+   ASSERT_EQ(re.value().line2, (House{HouseType::Row, 8}));
    ASSERT_EQ(re.value().boxToClear.houseIndex, 6);
 
    box.set(Cell::rowCol2Field(6, 0));
@@ -146,4 +142,48 @@ TEST(StrategyRectangleEliminationTest, Examnple2)
    StrategyRectangleElimination strategy;
    // TestUtils::ShowStrategy(strategy, grid);
    TestUtils::CheckStrategy(strategy, grid, {1, 0});
+}
+
+TEST(StrategyRectangleEliminationTest, Examnple3)
+{
+   CandidatesGrid grid;
+   grid.setCandidates(0, {1, 2});
+   grid.setCandidates(8, {1, 2});
+
+   grid.setCandidates(Cell::rowCol2Field(6, 1), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(6, 2), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(7, 1), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(7, 2), {2, 3, 4, 5, 6, 7, 8});
+
+   grid.setCandidates(Cell::rowCol2Field(6, 6), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(6, 7), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(7, 6), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(7, 7), {2, 3, 4, 5, 6, 7, 8});
+   FieldsInfo finfo(grid);
+
+   StrategyRectangleElimination strategy;
+   // TestUtils::ShowStrategy(strategy, grid);
+   TestUtils::CheckStrategy(strategy, grid, {2, 0});
+}
+
+TEST(StrategyRectangleEliminationTest, Examnple4)
+{
+   CandidatesGrid grid;
+   grid.setCandidates(0, {1, 2});
+   grid.setCandidates(8, {1, 2});
+
+   grid.setCandidates(Cell::rowCol2Field(5, 6), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(5, 7), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(4, 6), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(4, 7), {2, 3, 4, 5, 6, 7, 8});
+
+   grid.setCandidates(Cell::rowCol2Field(6, 6), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(6, 7), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(7, 6), {2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(Cell::rowCol2Field(7, 7), {2, 3, 4, 5, 6, 7, 8});
+   FieldsInfo finfo(grid);
+
+   StrategyRectangleElimination strategy;
+   // TestUtils::ShowStrategy(strategy, grid);
+   TestUtils::CheckStrategy(strategy, grid, {2, 0});
 }
