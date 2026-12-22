@@ -4,6 +4,7 @@
 
 #include <boost/container/static_vector.hpp>
 
+#include <compare>
 #include <span>
 
 namespace Sudoku
@@ -19,7 +20,7 @@ class AlmostLockedSet
    std::span<const Field> getFields() const;
    std::span<const Value> getValues() const;
    Value size() const;
-   std::weak_ordering operator<=>(const AlmostLockedSet &) const;
+   std::strong_ordering operator<=>(const AlmostLockedSet &) const;
 
  private:
    static constexpr Field MaxNumField = 3;

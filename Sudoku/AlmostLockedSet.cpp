@@ -2,6 +2,7 @@
 #include "CandidatesGrid.h"
 #include "MyAssert.h"
 #include "SudokuUtils.h"
+#include <compare>
 #include <iterator>
 
 using namespace Sudoku;
@@ -43,17 +44,17 @@ std::span<const Value> AlmostLockedSet::getValues() const
    return m_values;
 }
 
-std::weak_ordering AlmostLockedSet::operator<=>(const AlmostLockedSet &other) const
+std::strong_ordering AlmostLockedSet::operator<=>(const AlmostLockedSet &other) const
 {
    auto result = m_values.size() <=> other.m_values.size();
-   if (result != std::weak_ordering::equivalent)
+   if (result != std::strong_ordering::equivalent)
    {
       return result;
    }
    for (size_t n = 0; n < m_values.size(); ++n)
    {
       result = m_values[n] <=> other.m_values[n];
-      if (result != std::weak_ordering::equivalent)
+      if (result != std::strong_ordering::equivalent)
       {
          return result;
       }

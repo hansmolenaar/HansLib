@@ -1,3 +1,4 @@
+#include <compare>
 #include <gtest/gtest.h>
 
 #include "AlmostLockedSet.h"
@@ -43,16 +44,16 @@ TEST(AlmostLockedSetTest, Spaceship)
    const AlmostLockedSet als89(grid, std::vector<Field>{0});
    const AlmostLockedSet als19(grid, std::vector<Field>{80});
 
-   ASSERT_EQ(als <=> als, std::weak_ordering::equivalent);
-   ASSERT_EQ(als89 <=> als89, std::weak_ordering::equivalent);
-   ASSERT_EQ(als19 <=> als19, std::weak_ordering::equivalent);
+   ASSERT_EQ(als <=> als, std::strong_ordering::equivalent);
+   ASSERT_EQ(als89 <=> als89, std::strong_ordering::equivalent);
+   ASSERT_EQ(als19 <=> als19, std::strong_ordering::equivalent);
 
-   ASSERT_EQ(als19 <=> als, std::weak_ordering::less);
-   ASSERT_EQ(als <=> als19, std::weak_ordering::greater);
+   ASSERT_EQ(als19 <=> als, std::strong_ordering::less);
+   ASSERT_EQ(als <=> als19, std::strong_ordering::greater);
 
-   ASSERT_EQ(als89 <=> als, std::weak_ordering::less);
-   ASSERT_EQ(als <=> als89, std::weak_ordering::greater);
+   ASSERT_EQ(als89 <=> als, std::strong_ordering::less);
+   ASSERT_EQ(als <=> als89, std::strong_ordering::greater);
 
-   ASSERT_EQ(als19 <=> als89, std::weak_ordering::less);
-   ASSERT_EQ(als89 <=> als19, std::weak_ordering::greater);
+   ASSERT_EQ(als19 <=> als89, std::strong_ordering::less);
+   ASSERT_EQ(als89 <=> als19, std::strong_ordering::greater);
 }
