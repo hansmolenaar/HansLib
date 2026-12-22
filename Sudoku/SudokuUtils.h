@@ -49,6 +49,19 @@ template <class OutputIt> inline OutputIt CopyFieldBitsTo(const FieldBits &fb, O
    return d_first;
 }
 
+template <class OutputIt> inline OutputIt CopyValueBitsTo(const ValueBits &fb, OutputIt d_first)
+{
+   for (Value value : ValueAll)
+   {
+      if (fb.test(value))
+      {
+         *d_first = value;
+         ++d_first;
+      }
+   }
+   return d_first;
+}
+
 // Convenience function for testing
 inline std::vector<Field> FieldBitsToVector(const FieldBits &fb)
 {

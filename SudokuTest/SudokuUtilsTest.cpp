@@ -1,14 +1,19 @@
+#include <algorithm>
 #include <gtest/gtest.h>
 
 #include "CandidatesGrid.h"
 #include "FieldsInfo.h"
 #include "House.h"
-#include "Single.h"
 #include "SudokuDefines.h"
 #include "SudokuUtils.h"
 
+#include <algorithm>
+#include <iterator>
+
 using namespace Sudoku;
 using namespace Utilities;
+
+namespace str = std::ranges;
 
 TEST(SudokuUtilsTest, Basic)
 {
@@ -58,4 +63,22 @@ TEST(SudokuUtilsTest, GetActiveCandidatesInCells)
    finfo.update();
    retval = SudokuUtils::getUniqueActiveValuesInCells(cg, houseFields);
    ASSERT_EQ(retval.count(), NumCellsInHouse - 1);
+}
+
+TEST(SudokuUtilsTest, CopyValueBitsTo)
+{
+   ValueBits bits;
+   std::vector<Value> values;
+   SudokuUtils::CopyValueBitsTo(bits, std::back_inserter(values));
+   ASSERT_TRUE(values.empty());
+
+   bits.set(1);
+   values.clear();
+   SudokuUtils::CopyValueBitsTo(bits, std::back_inserter(values));
+   ASSERT_TRUE(str::equal(values, std::vector<Value>{1}));
+
+   bits.set(9);
+   values.clear();
+   SudokuUtils::CopyValueBitsTo(bits, std::back_inserter(values));
+   ASSERT_TRUE(str::equal(values, std::vector<Value>{1, 9}));
 }
