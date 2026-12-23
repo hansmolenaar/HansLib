@@ -16,6 +16,8 @@ struct Logging
 
    static void setDoLog(bool);
    static bool getDoLog();
+   static std::string ValuesToString(std::span<const Value>);
+   static std::string FieldsToString(std::span<const Field>);
 };
 
 } // namespace Sudoku

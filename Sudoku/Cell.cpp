@@ -88,6 +88,12 @@ Field Cell::rowCol2Field(Index row, Index col)
    return row * NumIndex + col;
 }
 
+std::string Cell::ToString(const Cell &cell)
+{
+   return std::string("(r") + std::to_string(cell.row) + ", c" + std::to_string(cell.col) + ", b" +
+          std::to_string(cell.box) + " f" + std::to_string(cell.field) + ")";
+}
+
 std::ostream &operator<<(std::ostream &os, const Sudoku::Cell &cell)
 {
    // os << "(" << cell.row << ", " << cell.col << ", {" << cell.box << "})";

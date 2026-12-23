@@ -23,6 +23,7 @@ struct Cell
    static const Cell &get(Field);
    static const Cell &getFromRowCol(Index, Index);
    static Field rowCol2Field(Index, Index);
+   static std::string ToString(const Cell &);
 
    static const Cell &Rotate(const Cell &);
    static const Cell &ReflectX(const Cell &);

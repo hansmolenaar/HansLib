@@ -2,7 +2,9 @@
 #include "BitsetUtils.h"
 #include "SudokuUtils.h"
 
+#include <iterator>
 #include <ostream>
+#include <string>
 
 using namespace Sudoku;
 
@@ -27,34 +29,48 @@ std::ostream &operator<<(std::ostream &os, const Sudoku::Logging &logging)
    return os;
 }
 
-std::ostream &operator<<(std::ostream &os, const Sudoku::ValueBits &values)
+std::ostream &operator<<(std::ostream &os, const Sudoku::ValueBits &valueBits)
 {
-   os << "(";
+   std::vector<Value> values;
+   SudokuUtils::CopyValueBitsTo(valueBits, std::back_inserter(values));
+   os << Logging::ValuesToString(values);
+   return os;
+}
+
+std::string Logging::FieldsToString(std::span<const Field> fields)
+{
+   std::string os = "(";
    bool first = true;
-   for (Value value : SudokuUtils::ValueBitsToRange(values))
+   for (Field field : fields)
    {
-      os << (first ? "" : " ");
+      os += (first ? "" : " ");
       first = false;
-      os << value;
+      os += Cell::ToString(Cell::get(field));
    }
-   os << ")";
+   os += ")";
 
    return os;
 }
 
-std::ostream &operator<<(std::ostream &os, const FieldBits &fields)
+std::ostream &operator<<(std::ostream &os, const FieldBits &fieldBits)
 {
-   os << "(";
-   bool first = true;
-   for (Field field : SudokuUtils::FieldBitsToRange(fields))
-   {
-      os << (first ? "" : " ");
-      first = false;
-      os << Cell::get(field);
-   }
-   os << ")";
-
+   os << SudokuUtils::FieldBitsToVector(fieldBits);
    return os;
+}
+
+std::string Logging::ValuesToString(std::span<const Value> values)
+{
+   std::string result;
+   result += "{";
+   bool first = true;
+   for (Value value : values)
+   {
+      result += (first ? "" : " ");
+      result += std::to_string(value);
+      first = false;
+   }
+   result += "}";
+   return result;
 }
 
 std::ostream &operator<<(std::ostream &os, std::span<const Sudoku::Field> fields)

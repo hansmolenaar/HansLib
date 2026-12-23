@@ -2,25 +2,23 @@
 #include "CandidatesGrid.h"
 #include "SudokuUtils.h"
 
-#include <algorithm>
-
 using namespace Sudoku;
 
 AlmostLockedSets::AlmostLockedSets(const CandidatesGrid &grid)
 {
-   std::vector<Field> fieldLe4;
+   std::vector<Field> fieldsActive;
 
    for (Field field : FieldAll)
    {
       const auto numCandidates = grid[field].size();
-      if (numCandidates <= 4)
+      if (numCandidates > 1 && numCandidates <= AlmostLockedSet::MaxNumValues)
       {
-         fieldLe4.push_back(field);
+         fieldsActive.push_back(field);
       }
    }
 
    // Max size 3 als, cubic loop
-   for (auto itr1 = fieldLe4.begin(); itr1 != fieldLe4.end(); ++itr1)
+   for (auto itr1 = fieldsActive.begin(); itr1 != fieldsActive.end(); ++itr1)
    {
       const auto bits1 = grid[*itr1].getValues();
       const auto common1 = bits1;
@@ -29,7 +27,7 @@ AlmostLockedSets::AlmostLockedSets(const CandidatesGrid &grid)
          const std::array<Field, 1> fields1{*itr1};
          m_sets.emplace_back(grid, fields1);
       }
-      for (auto itr2 = itr1 + 1; itr2 != fieldLe4.end(); ++itr2)
+      for (auto itr2 = itr1 + 1; itr2 != fieldsActive.end(); ++itr2)
       {
          const auto bits2 = grid[*itr2].getValues();
          const auto common12 = bits1 | bits2;
@@ -41,7 +39,7 @@ AlmostLockedSets::AlmostLockedSets(const CandidatesGrid &grid)
                m_sets.emplace_back(grid, fields2);
             }
 
-            for (auto itr3 = itr2 + 1; itr3 != fieldLe4.end(); ++itr3)
+            for (auto itr3 = itr2 + 1; itr3 != fieldsActive.end(); ++itr3)
             {
                const auto bits3 = grid[*itr3].getValues();
                const auto common123 = common12 | bits3;
@@ -54,6 +52,4 @@ AlmostLockedSets::AlmostLockedSets(const CandidatesGrid &grid)
          }
       }
    }
-
-   std::sort(m_sets.begin(), m_sets.end());
 }

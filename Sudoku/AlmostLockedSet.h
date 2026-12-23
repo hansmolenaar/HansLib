@@ -4,7 +4,6 @@
 
 #include <boost/container/static_vector.hpp>
 
-#include <compare>
 #include <span>
 
 namespace Sudoku
@@ -20,14 +19,15 @@ class AlmostLockedSet
    std::span<const Field> getFields() const;
    std::span<const Value> getValues() const;
    Value size() const;
-   std::strong_ordering operator<=>(const AlmostLockedSet &) const;
+
+   static constexpr Value MaxNumField = 3;
+   static constexpr Value MaxNumValues = MaxNumField + 1;
 
  private:
-   static constexpr Field MaxNumField = 3;
    boost::container::static_vector<Field, MaxNumField> m_fields;
    boost::container::static_vector<Value, NumValue> m_values;
 };
 
 } // namespace Sudoku
 
-// std::ostream &operator<<(std::ostream &, const Sudoku::AlmostLockedSet&);
+std::ostream &operator<<(std::ostream &, const Sudoku::AlmostLockedSet &);

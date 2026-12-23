@@ -35,25 +35,9 @@ TEST(AlmostLockedSetTest, Base3)
    ASSERT_EQ(als.getValues()[2], 9);
 }
 
-TEST(AlmostLockedSetTest, Spaceship)
+TEST(AlmostLockedSetTest, Errors)
 {
    CandidatesGrid grid;
-   grid.setCandidates(0, {8, 9});
-   grid.setCandidates(80, {1, 9});
-   const AlmostLockedSet als(grid, std::vector<Field>{0, 80});
-   const AlmostLockedSet als89(grid, std::vector<Field>{0});
-   const AlmostLockedSet als19(grid, std::vector<Field>{80});
-
-   ASSERT_EQ(als <=> als, std::strong_ordering::equivalent);
-   ASSERT_EQ(als89 <=> als89, std::strong_ordering::equivalent);
-   ASSERT_EQ(als19 <=> als19, std::strong_ordering::equivalent);
-
-   ASSERT_EQ(als19 <=> als, std::strong_ordering::less);
-   ASSERT_EQ(als <=> als19, std::strong_ordering::greater);
-
-   ASSERT_EQ(als89 <=> als, std::strong_ordering::less);
-   ASSERT_EQ(als <=> als89, std::strong_ordering::greater);
-
-   ASSERT_EQ(als19 <=> als89, std::strong_ordering::less);
-   ASSERT_EQ(als89 <=> als19, std::strong_ordering::greater);
+   ASSERT_ANY_THROW(AlmostLockedSet(grid, std::vector<Field>{0}));
+   ASSERT_ANY_THROW(AlmostLockedSet(grid, std::vector<Field>{1, 2, 3, 4, 5, 6, 7, 8}));
 }
