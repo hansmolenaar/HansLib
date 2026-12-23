@@ -1,6 +1,7 @@
 #include "AlmostLockedSets.h"
 #include "CandidatesGrid.h"
 #include "SudokuUtils.h"
+#include <ostream>
 
 using namespace Sudoku;
 
@@ -52,4 +53,18 @@ AlmostLockedSets::AlmostLockedSets(const CandidatesGrid &grid)
          }
       }
    }
+}
+
+std::span<const AlmostLockedSet> AlmostLockedSets::get() const
+{
+   return m_sets;
+}
+
+std::ostream &operator<<(std::ostream &os, const Sudoku::AlmostLockedSets &alss)
+{
+   for (const auto &als : alss.get())
+   {
+      os << als << "\n";
+   }
+   return os;
 }

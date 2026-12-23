@@ -12,7 +12,7 @@ class CandidatesGrid;
 class AlmostLockedSets
 {
  public:
-   AlmostLockedSets(const CandidatesGrid &);
+   explicit AlmostLockedSets(const CandidatesGrid &);
    std::span<const AlmostLockedSet> get() const;
 
    static constexpr Value maxSize = 3;
@@ -23,4 +23,4 @@ class AlmostLockedSets
 
 } // namespace Sudoku
 
-// std::ostream &operator<<(std::ostream &, const Sudoku::AlmostLockedSets&);
+std::ostream &operator<<(std::ostream &, const Sudoku::AlmostLockedSets &);
