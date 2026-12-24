@@ -7,12 +7,13 @@
 namespace Sudoku
 {
 class CandidatesGrid;
+class GridTopology;
 
 // N fields with N+1 values
 class AlmostLockedSets
 {
  public:
-   explicit AlmostLockedSets(const CandidatesGrid &);
+   AlmostLockedSets(const CandidatesGrid &, const GridTopology &);
    std::span<const AlmostLockedSet> get() const;
 
  private:
