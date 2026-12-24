@@ -15,8 +15,6 @@ class AlmostLockedSets
    explicit AlmostLockedSets(const CandidatesGrid &);
    std::span<const AlmostLockedSet> get() const;
 
-   static constexpr Value maxSize = 3;
-
  private:
    std::vector<AlmostLockedSet> m_sets;
 };

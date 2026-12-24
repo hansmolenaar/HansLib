@@ -5,6 +5,38 @@
 
 using namespace Sudoku;
 
+namespace
+{
+struct AlsGenerateData
+{
+   const CandidatesGrid &grid;
+   const std::vector<Field> &fields;
+};
+
+void AlsGenerateRecuct(const AlsGenerateData &data, std::vector<AlmostLockedSet> &alss, size_t first,
+                       const ValueBits values, Field *fieldBuf, Field setSize)
+{
+   const Field curSetSize = setSize + 1;
+   for (size_t n = first; n < data.fields.size(); ++n)
+   {
+      const Field field = data.fields.at(n);
+      const auto fieldValues = data.grid[field].getValues();
+      const ValueBits common = values | fieldValues;
+      fieldBuf[setSize] = field;
+      if (static_cast<int>(common.count()) == curSetSize + 1)
+      {
+         // Found an ALS, store it
+         alss.emplace_back(data.grid, std::span<Field>(fieldBuf, fieldBuf + curSetSize));
+      }
+      // Look for larger sets?
+      if (curSetSize < AlmostLockedSet::MaxNumField)
+      {
+         AlsGenerateRecuct(data, alss, n + 1, common, fieldBuf, curSetSize);
+      }
+   }
+}
+} // namespace
+
 AlmostLockedSets::AlmostLockedSets(const CandidatesGrid &grid)
 {
    std::vector<Field> fieldsActive;
@@ -18,41 +50,11 @@ AlmostLockedSets::AlmostLockedSets(const CandidatesGrid &grid)
       }
    }
 
-   // Max size 3 als, cubic loop
-   for (auto itr1 = fieldsActive.begin(); itr1 != fieldsActive.end(); ++itr1)
-   {
-      const auto bits1 = grid[*itr1].getValues();
-      const auto common1 = bits1;
-      if (common1.count() == 2)
-      {
-         const std::array<Field, 1> fields1{*itr1};
-         m_sets.emplace_back(grid, fields1);
-      }
-      for (auto itr2 = itr1 + 1; itr2 != fieldsActive.end(); ++itr2)
-      {
-         const auto bits2 = grid[*itr2].getValues();
-         const auto common12 = bits1 | bits2;
-         if (common12.count() <= 4)
-         {
-            if (common12.count() == 3)
-            {
-               const std::array<Field, 2> fields2{*itr1, *itr2};
-               m_sets.emplace_back(grid, fields2);
-            }
-
-            for (auto itr3 = itr2 + 1; itr3 != fieldsActive.end(); ++itr3)
-            {
-               const auto bits3 = grid[*itr3].getValues();
-               const auto common123 = common12 | bits3;
-               if (common123.count() == 4)
-               {
-                  const std::array<Field, 3> fields3{*itr1, *itr2, *itr3};
-                  m_sets.emplace_back(grid, fields3);
-               }
-            }
-         }
-      }
-   }
+   AlsGenerateData data{grid, fieldsActive};
+   std::array<Field, AlmostLockedSet::MaxNumField> fieldBuf;
+   Field *fieldBufPtr = fieldBuf.data();
+   ValueBits valueBits;
+   AlsGenerateRecuct(data, m_sets, 0, valueBits, fieldBufPtr, 0);
 }
 
 std::span<const AlmostLockedSet> AlmostLockedSets::get() const
