@@ -1,5 +1,4 @@
 #include <gtest/gtest.h>
-#include <sstream>
 
 #include "AlmostLockedSets.h"
 #include "CandidatesGrid.h"
@@ -48,7 +47,7 @@ TEST(AlmostLockedSetsTest, Base3)
    grid.setCandidates(8, {3, 4});
 
    const AlmostLockedSets sets(grid, gridTopology);
-   std::cout << sets;
+   // std::cout << sets;
    ASSERT_EQ(sets.get().size(), 6);
 }
 
@@ -61,7 +60,7 @@ TEST(AlmostLockedSetsTest, Base4)
    grid.setCandidates(8, {1, 2});
 
    const AlmostLockedSets sets(grid, gridTopology);
-   std::cout << sets;
+   // std::cout << sets;
    ASSERT_EQ(sets.get().size(), 5);
 }
 
@@ -74,7 +73,7 @@ TEST(AlmostLockedSetsTest, Base4a)
    grid.setCandidates(80, {1, 2});
 
    const AlmostLockedSets sets(grid, gridTopology);
-   std::cout << sets;
+   // std::cout << sets;
    ASSERT_EQ(sets.get().size(), 3);
 }
 
@@ -88,7 +87,7 @@ TEST(AlmostLockedSetsTest, Base5)
    grid.setCandidates(8, {1, 2});
 
    const AlmostLockedSets sets(grid, gridTopology);
-   std::cout << sets;
+   // std::cout << sets;
    ASSERT_EQ(sets.get().size(), 8);
 }
 
@@ -102,8 +101,43 @@ TEST(AlmostLockedSetsTest, Base5a)
    grid.setCandidates(80, {1, 2});
 
    const AlmostLockedSets sets(grid, gridTopology);
-   std::cout << sets;
+   // std::cout << sets;
    ASSERT_EQ(sets.get().size(), 4);
+}
+
+TEST(AlmostLockedSetsTest, Base6)
+{
+   const GridTopology gridTopology;
+   CandidatesGrid grid;
+
+   grid.setCandidates(0, {1});
+   grid.setCandidates(1, {1, 2});
+   grid.setCandidates(2, {1, 2, 3});
+   grid.setCandidates(3, {1, 2, 3, 4});
+   grid.setCandidates(4, {1, 2, 3, 4, 5});
+   grid.setCandidates(5, {1, 2, 3, 4, 5, 6});
+   grid.setCandidates(6, {1, 2, 3, 4, 5, 6, 7});
+   grid.setCandidates(7, {1, 2, 3, 4, 5, 6, 7, 8});
+   grid.setCandidates(8, {1, 2, 3, 4, 5, 6, 7, 8, 9});
+
+   const AlmostLockedSets sets(grid, gridTopology);
+   // std::cout << sets;
+   ASSERT_EQ(sets.get().size(), AlmostLockedSet::MaxNumField);
+}
+
+TEST(AlmostLockedSetsTest, Base7)
+{
+   const GridTopology gridTopology;
+   CandidatesGrid grid;
+
+   grid.setCandidates(0, {1});
+   grid.setCandidates(1, {1, 2});
+   grid.setCandidates(2, {1, 3});
+   grid.setCandidates(3, {1, 2, 3});
+
+   const AlmostLockedSets sets(grid, gridTopology);
+   // std::cout << sets;
+   ASSERT_EQ(sets.get().size(), 5);
 }
 
 TEST(AlmostLockedSetsTest, General0)

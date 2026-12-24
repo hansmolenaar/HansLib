@@ -16,7 +16,8 @@ struct AlsGenerateData
 };
 
 void AlsGenerateRecuct(const AlsGenerateData &data, std::vector<AlmostLockedSet> &alss, size_t first,
-                       const ValueBits values, const FieldBits visibility, Field *fieldBuf, Field setSize)
+                       const ValueBits values, const FieldBits visibility,
+                       std::array<Field, AlmostLockedSet::MaxNumField> &fieldBuf, Field setSize)
 {
    const Field curSetSize = setSize + 1;
    for (size_t n = first; n < data.fields.size(); ++n)
@@ -33,7 +34,7 @@ void AlsGenerateRecuct(const AlsGenerateData &data, std::vector<AlmostLockedSet>
       if (static_cast<int>(commonValues.count()) == curSetSize + 1)
       {
          // Found an ALS, store it
-         alss.emplace_back(data.grid, std::span<Field>(fieldBuf, fieldBuf + curSetSize));
+         alss.emplace_back(data.grid, std::span<Field>(fieldBuf.begin(), fieldBuf.begin() + curSetSize));
       }
       // Look for larger sets?
       if (curSetSize < AlmostLockedSet::MaxNumField)
@@ -59,11 +60,10 @@ AlmostLockedSets::AlmostLockedSets(const CandidatesGrid &grid, const GridTopolog
 
    AlsGenerateData data{grid, fieldsActive, topology};
    std::array<Field, AlmostLockedSet::MaxNumField> fieldBuf;
-   Field *fieldBufPtr = fieldBuf.data();
    ValueBits valueBits;
    FieldBits visibility;
    visibility.flip(); // set all
-   AlsGenerateRecuct(data, m_sets, 0, valueBits, visibility, fieldBufPtr, 0);
+   AlsGenerateRecuct(data, m_sets, 0, valueBits, visibility, fieldBuf, 0);
 }
 
 std::span<const AlmostLockedSet> AlmostLockedSets::get() const
