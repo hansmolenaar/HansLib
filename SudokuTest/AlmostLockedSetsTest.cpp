@@ -3,9 +3,25 @@
 
 #include "AlmostLockedSets.h"
 #include "CandidatesGrid.h"
+#include "FieldsInfo.h"
 #include "Single.h"
+#include "TestModels.h"
 
 using namespace Sudoku;
+
+TEST(AlmostLockedSetsTest, Full)
+{
+   const CandidatesGrid grid;
+   const AlmostLockedSets sets(grid);
+   ASSERT_TRUE(sets.get().empty());
+}
+
+TEST(AlmostLockedSetsTest, Solved)
+{
+   const CandidatesGrid grid = TestModels::getSolvedGrid();
+   const AlmostLockedSets sets(grid);
+   ASSERT_TRUE(sets.get().empty());
+}
 
 TEST(AlmostLockedSetsTest, Base)
 {
@@ -54,4 +70,16 @@ TEST(AlmostLockedSetsTest, Base5)
    const AlmostLockedSets sets(grid);
    // std::cout << sets;
    ASSERT_EQ(sets.get().size(), 8);
+}
+
+TEST(AlmostLockedSetsTest, General0)
+{
+   const std::string puzzle = "21.95...4.9..6..37...7...........3.892.....158.5...........2...68..1..4.1...47.96";
+   auto grid = CandidatesGrid::FromString(puzzle);
+   FieldsInfo finfo(grid);
+   grid.update(finfo);
+   const AlmostLockedSets sets(grid);
+   // std::cout << grid;
+   // std::cout << sets;
+   ASSERT_EQ(sets.get().size(), 500);
 }

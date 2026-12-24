@@ -54,3 +54,21 @@ TEST(StrategiesTest, HardDebug)
    }
 }
 #endif
+
+#if false
+TEST(StrategiesTest, SandBox)
+{
+   auto allStrategies = Strategies::getAllStrategies();
+   Sweep sweep(std::move(allStrategies));
+   CandidatesGrid grid;
+   grid.setCandidates(Cell::rowCol2Field(0, 0), {1, 2});
+   grid.setCandidates(Cell::rowCol2Field(0, 3), {1, 3});
+   grid.setCandidates(Cell::rowCol2Field(0, 6), {2, 3});
+
+   FieldsInfo finfo(grid);
+   Logging::setDoLog(true);
+   sweep.iterate(grid, finfo);
+   std::cout << grid;
+   Logging::setDoLog(false);
+}
+#endif
