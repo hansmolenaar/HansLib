@@ -20,7 +20,7 @@ class LockedSet
    std::span<const Value> getValues() const;
    Value size() const;
 
-   static constexpr Value MaxNumField = 3;
+   static constexpr Value MaxNumField = 4;
    static constexpr Value MaxNumValues = MaxNumField;
 
  private:

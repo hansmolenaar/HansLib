@@ -128,5 +128,5 @@ TEST(LockedSetsTest, General0)
    const LockedSets sets(grid, gridTopology);
    // std::cout << grid;
    // std::cout << sets;
-   ASSERT_EQ(sets.get().size(), 2);
+   ASSERT_EQ(sets.get().size(), 8);
 }

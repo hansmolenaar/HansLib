@@ -13,6 +13,7 @@ class StrategyNakedTuple : public IStrategy
    void collect(const FieldsInfo &, FieldValues &) override;
    std::string getName() const override;
 
+ private:
    static void collectOfTupleSize(const FieldsInfo &, Index, FieldValues &);
    static void collectHousesOfType(const FieldsInfo &, HouseType, Index, FieldValues &);
 };

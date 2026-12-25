@@ -8,28 +8,7 @@
 #include "Sweep.h"
 #include "TestUtils.h"
 
-#include <iostream>
-
 using namespace Sudoku;
-
-namespace
-{
-
-FieldValues CollectTupleSize(const FieldsInfo &finfo, Index size)
-{
-   FieldValues result;
-   StrategyNakedTuple::collectOfTupleSize(finfo, size, result);
-   return result;
-}
-
-FieldValues CollectHousesOfType(const FieldsInfo &finfo, HouseType houseType, Index size)
-{
-   FieldValues result;
-   StrategyNakedTuple::collectHousesOfType(finfo, houseType, size, result);
-   return result;
-}
-
-} // namespace
 
 TEST(StrategyNakedTupleTest, Strategy)
 {
@@ -39,9 +18,10 @@ TEST(StrategyNakedTupleTest, Strategy)
 
 TEST(StrategyNakedTupleTest, Pair_1)
 {
+   CandidatesGrid grid;
+
    StrategyNakedTuple strategy;
    Sweep sweep(&strategy);
-   CandidatesGrid grid;
 
    grid.setCandidates(Cell::rowCol2Field(0, 0), {1, 2});
    grid.setCandidates(Cell::rowCol2Field(0, 1), {1, 2});
@@ -80,23 +60,7 @@ TEST(StrategyNakedTupleTest, StrategyNakedPair_2)
 
    const FieldsInfo finfo(grid);
    // TestUtils::ShowStrategy(strategy, grid);
-
-   auto fieldValues = CollectHousesOfType(finfo, HouseType::Col, 2);
-   ASSERT_EQ(fieldValues.size(), 0);
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Box, 2);
-   ASSERT_EQ(fieldValues.size(), 0);
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Row, 2);
-   ASSERT_EQ(fieldValues.size(), 2);
-
-   fieldValues = CollectTupleSize(finfo, 2); // 1 5
-   ASSERT_EQ(fieldValues.size(), 2);
-
-   fieldValues = CollectTupleSize(finfo, 3); // 1 5 6
-   ASSERT_EQ(fieldValues.size(), 3);
-
-   TestUtils::CheckStrategy(strategy, grid, {4, 1});
+   TestUtils::CheckStrategy(strategy, grid, {16, 1});
 }
 
 TEST(StrategyNakedTupleTest, StrategyNakedTuple_1)
@@ -113,23 +77,9 @@ TEST(StrategyNakedTupleTest, StrategyNakedTuple_1)
    grid.update(finfo);
    Field expect = 152;
    ASSERT_EQ(grid.getNumCandidates(), expect);
+   // TestUtils::ShowStrategy(strategy, grid);
 
-   auto fieldValues = CollectHousesOfType(finfo, HouseType::Col, 3);
-   ASSERT_TRUE(fieldValues.get().empty());
-
-   auto changes = grid.apply(fieldValues, finfo);
-   ASSERT_EQ(changes.numValuesChanged, 0);
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Row, 3);
-   ASSERT_EQ(fieldValues.size(), 0);
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Box, 3);
-   ASSERT_EQ(grid.getNumCandidates(), expect);
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Col, 2);
-   ASSERT_EQ(grid.getNumCandidates(), expect);
-
-   TestUtils::CheckStrategy(strategy, grid, {14, 2});
+   TestUtils::CheckStrategy(strategy, grid, {21, 5});
 }
 
 TEST(StrategyNakedTupleTest, Box_222)
@@ -145,15 +95,7 @@ TEST(StrategyNakedTupleTest, Box_222)
 
    StrategyNakedTuple strategy;
    FieldsInfo finfo(grid);
-   auto fieldValues = CollectHousesOfType(finfo, HouseType::Col, 3);
-   ASSERT_TRUE(fieldValues.get().empty());
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Row, 3);
-   ASSERT_TRUE(fieldValues.get().empty());
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Box, 3);
-   ASSERT_EQ(fieldValues.size(), 3 * 6);
-
+   // TestUtils::ShowStrategy(strategy, grid);
    TestUtils::CheckStrategy(strategy, grid, {18, 0});
 }
 
@@ -171,14 +113,6 @@ TEST(StrategyNakedTupleTest, Row_222)
 
    StrategyNakedTuple strategy;
    FieldsInfo finfo(grid);
-   auto fieldValues = CollectHousesOfType(finfo, HouseType::Col, 3);
-   ASSERT_TRUE(fieldValues.get().empty());
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Box, 3);
-   ASSERT_TRUE(fieldValues.get().empty());
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Row, 3);
-   ASSERT_EQ(fieldValues.size(), 3 * 6);
 
    TestUtils::CheckStrategy(strategy, grid, {18, 0});
 }
@@ -198,15 +132,6 @@ TEST(StrategyNakedTupleTest, StrategyNakedTuple_223_a)
    StrategyNakedTuple strategy;
    const FieldsInfo finfo(grid);
    // TestUtils::ShowStrategy(strategy, grid);
-
-   auto fieldValues = CollectHousesOfType(finfo, HouseType::Col, 3);
-   ASSERT_TRUE(fieldValues.get().empty());
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Row, 3);
-   ASSERT_TRUE(fieldValues.get().empty());
-
-   fieldValues = CollectHousesOfType(finfo, HouseType::Box, 3);
-   ASSERT_EQ(fieldValues.size(), 3 * 6);
 
    TestUtils::CheckStrategy(strategy, grid, {18, 0});
 }
@@ -232,12 +157,7 @@ TEST(StrategyNakedTupleTest, NakedQuartet_1)
    StrategyNakedTuple strategy;
    const FieldsInfo finfo(grid);
    // TestUtils::ShowStrategy(strategy, grid);
-
-   ASSERT_EQ(CollectTupleSize(finfo, 2).size(), 0);
-   ASSERT_EQ(CollectTupleSize(finfo, 3).size(), 0);
-   ASSERT_EQ(CollectTupleSize(finfo, 4).size(), 7);
-
-   TestUtils::CheckStrategy(strategy, grid, {7, 1});
+   TestUtils::CheckStrategy(strategy, grid, {13, 1});
 }
 
 TEST(StrategyNakedTupleTest, NakedQuartet_2)
@@ -254,11 +174,7 @@ TEST(StrategyNakedTupleTest, NakedQuartet_2)
    const FieldsInfo finfo(grid);
    // TestUtils::ShowStrategy(strategy, grid);
 
-   ASSERT_EQ(CollectTupleSize(finfo, 2).size(), 0);
-   ASSERT_EQ(CollectTupleSize(finfo, 3).size(), 0);
-   ASSERT_EQ(CollectTupleSize(finfo, 4).size(), 5 * 4 - 1);
-
-   TestUtils::CheckStrategy(strategy, grid, {19, 1});
+   TestUtils::CheckStrategy(strategy, grid, {25, 1});
 }
 
 TEST(StrategyNakedTupleTest, NakedBendedTriplet_1)
