@@ -7,9 +7,10 @@ namespace Sudoku
 class CandidatesGrid;
 class GridTopology;
 
-using LockedSet = Almost_LockedSet<4, 0>;
+// N fields with N values
+constexpr Field LockSetMaxNumFields = 4;
+using LockedSet = Almost_LockedSet<LockSetMaxNumFields, 0>;
 
-// N fields with N+1 values
 class LockedSets
 {
  public:
