@@ -12,7 +12,7 @@ namespace
 
 void LsGenerateRecuct(const Almost_LockedSetsData &data, std::vector<LockedSet> &lss, size_t first,
                       const ValueBits values, const FieldBits visibility,
-                      std::array<Field, LockedSet::MaxNumField> &fieldBuf, Field setSize)
+                      std::array<Field, LockedSet::MaxNumFields> &fieldBuf, Field setSize)
 {
    const Field curSetSize = setSize + 1;
    for (size_t n = first; n < data.fields.size(); ++n)
@@ -32,7 +32,7 @@ void LsGenerateRecuct(const Almost_LockedSetsData &data, std::vector<LockedSet> 
          lss.emplace_back(data.grid, std::span<Field>(fieldBuf.begin(), fieldBuf.begin() + curSetSize));
       }
       // Look for larger sets?
-      if (curSetSize < LockedSet::MaxNumField)
+      if (curSetSize < LockedSet::MaxNumFields)
       {
          LsGenerateRecuct(data, lss, n + 1, commonValues, commonVisiblity, fieldBuf, curSetSize);
       }
@@ -54,7 +54,7 @@ LockedSets::LockedSets(const CandidatesGrid &grid, const GridTopology &topology)
    }
 
    Almost_LockedSetsData data{grid, fieldsActive, topology};
-   std::array<Field, LockedSet::MaxNumField> fieldBuf;
+   std::array<Field, LockedSet::MaxNumFields> fieldBuf;
    ValueBits valueBits;
    FieldBits visibility;
    visibility.flip(); // set all

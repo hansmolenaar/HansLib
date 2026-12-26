@@ -76,8 +76,6 @@ template <Field F, Value EV> std::span<const Value> Almost_LockedSet<F, EV>::get
    return m_values;
 }
 
-using AlmostLockedSet = Almost_LockedSet<3, 1>;
-
 } // namespace Sudoku
 
 template <Sudoku::Field F, Sudoku::Value EV>

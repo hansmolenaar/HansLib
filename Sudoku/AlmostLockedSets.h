@@ -7,6 +7,8 @@ namespace Sudoku
 class CandidatesGrid;
 class GridTopology;
 
+using AlmostLockedSet = Almost_LockedSet<3, 1>;
+
 // N fields with N+1 values
 class AlmostLockedSets
 {

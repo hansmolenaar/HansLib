@@ -1,13 +1,13 @@
 #pragma once
 
-#include "LockedSet.h"
-
-#include <vector>
+#include "Almost_LockedSets.h"
 
 namespace Sudoku
 {
 class CandidatesGrid;
 class GridTopology;
+
+using LockedSet = Almost_LockedSet<4, 0>;
 
 // N fields with N+1 values
 class LockedSets
