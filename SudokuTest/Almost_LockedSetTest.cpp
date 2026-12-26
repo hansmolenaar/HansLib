@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 #include <sstream>
 
-#include "AlmostLockedSet.h"
+#include "Almost_LockedSets.h"
 #include "CandidatesGrid.h"
 #include "Single.h"
 

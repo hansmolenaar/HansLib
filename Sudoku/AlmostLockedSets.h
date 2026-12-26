@@ -1,8 +1,6 @@
 #pragma once
 
-#include "AlmostLockedSet.h"
-
-#include <vector>
+#include "Almost_LockedSets.h"
 
 namespace Sudoku
 {
