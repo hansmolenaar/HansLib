@@ -122,7 +122,7 @@ TEST(AlmostLockedSetsTest, Base6)
 
    const AlmostLockedSets sets(grid, gridTopology);
    // std::cout << sets;
-   ASSERT_EQ(sets.get().size(), AlmostLockedSet::MaxNumField);
+   ASSERT_EQ(sets.get().size(), AlmostLockedSet::MaxNumFields);
 }
 
 TEST(AlmostLockedSetsTest, Base7)

@@ -1,4 +1,5 @@
 #include "LockedSets.h"
+#include "Almost_LockedSets.h"
 #include "CandidatesGrid.h"
 #include "GridTopology.h"
 #include "SudokuUtils.h"
@@ -8,15 +9,10 @@ using namespace Sudoku;
 
 namespace
 {
-struct LsGenerateData
-{
-   const CandidatesGrid &grid;
-   const std::vector<Field> &fields;
-   const GridTopology &topology;
-};
 
-void LsGenerateRecuct(const LsGenerateData &data, std::vector<LockedSet> &lss, size_t first, const ValueBits values,
-                      const FieldBits visibility, std::array<Field, LockedSet::MaxNumField> &fieldBuf, Field setSize)
+void LsGenerateRecuct(const Almost_LockedSetsData &data, std::vector<LockedSet> &lss, size_t first,
+                      const ValueBits values, const FieldBits visibility,
+                      std::array<Field, LockedSet::MaxNumField> &fieldBuf, Field setSize)
 {
    const Field curSetSize = setSize + 1;
    for (size_t n = first; n < data.fields.size(); ++n)
@@ -57,7 +53,7 @@ LockedSets::LockedSets(const CandidatesGrid &grid, const GridTopology &topology)
       }
    }
 
-   LsGenerateData data{grid, fieldsActive, topology};
+   Almost_LockedSetsData data{grid, fieldsActive, topology};
    std::array<Field, LockedSet::MaxNumField> fieldBuf;
    ValueBits valueBits;
    FieldBits visibility;

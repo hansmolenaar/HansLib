@@ -1,4 +1,5 @@
 #include "AlmostLockedSets.h"
+#include "Almost_LockedSets.h"
 #include "CandidatesGrid.h"
 #include "GridTopology.h"
 #include "SudokuUtils.h"
@@ -8,16 +9,10 @@ using namespace Sudoku;
 
 namespace
 {
-struct AlsGenerateData
-{
-   const CandidatesGrid &grid;
-   const std::vector<Field> &fields;
-   const GridTopology &topology;
-};
 
-void AlsGenerateRecuct(const AlsGenerateData &data, std::vector<AlmostLockedSet> &alss, size_t first,
+void AlsGenerateRecuct(const Almost_LockedSetsData &data, std::vector<AlmostLockedSet> &alss, size_t first,
                        const ValueBits values, const FieldBits visibility,
-                       std::array<Field, AlmostLockedSet::MaxNumField> &fieldBuf, Field setSize)
+                       std::array<Field, AlmostLockedSet::MaxNumFields> &fieldBuf, Field setSize)
 {
    const Field curSetSize = setSize + 1;
    for (size_t n = first; n < data.fields.size(); ++n)
@@ -37,7 +32,7 @@ void AlsGenerateRecuct(const AlsGenerateData &data, std::vector<AlmostLockedSet>
          alss.emplace_back(data.grid, std::span<Field>(fieldBuf.begin(), fieldBuf.begin() + curSetSize));
       }
       // Look for larger sets?
-      if (curSetSize < AlmostLockedSet::MaxNumField)
+      if (curSetSize < AlmostLockedSet::MaxNumFields)
       {
          AlsGenerateRecuct(data, alss, n + 1, commonValues, commonVisiblity, fieldBuf, curSetSize);
       }
@@ -58,8 +53,8 @@ AlmostLockedSets::AlmostLockedSets(const CandidatesGrid &grid, const GridTopolog
       }
    }
 
-   AlsGenerateData data{grid, fieldsActive, topology};
-   std::array<Field, AlmostLockedSet::MaxNumField> fieldBuf;
+   Almost_LockedSetsData data{grid, fieldsActive, topology};
+   std::array<Field, AlmostLockedSet::MaxNumFields> fieldBuf;
    ValueBits valueBits;
    FieldBits visibility;
    visibility.flip(); // set all
